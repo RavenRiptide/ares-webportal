@@ -31,3 +31,403 @@
   padding: 0.25rem 0.75rem;
   border-left: 1px solid color-mix(in srgb, currentColor 50%, transparent);
 }
+
+// ------------------------------------------------------------------------------------------------
+// The Pathfinder 2e section of a character's profile: layout only. Its colours and fonts are the game's,
+// in game/styles/custom_style.scss.
+
+// A tab's sections, one under another.
+.pf2-profile-pane {
+  flex-direction: column;
+  gap: 1.6rem;
+
+  &.active {
+    display: flex;
+  }
+
+  h3 {
+    margin-top: 0;
+  }
+}
+
+.pf2-profile .nav-link {
+  min-height: 44px;
+}
+
+// The class and level, or the familiar's name, with its traits.
+.pf2-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.85rem 1.25rem;
+
+  .trait-table {
+    margin: 0;
+  }
+}
+
+.pf2-banner-text {
+  flex: 1 1 18rem;
+}
+
+.pf2-banner-title {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+// Short facts, a label over each value, wrapping to the width.
+.pf2-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.25rem;
+}
+
+.pf2-flow-under {
+  margin-top: -0.75rem;
+}
+
+.pf2-label {
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+.pf2-hint {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+// A row of figures in boxes: HP, AC, saves, attributes.
+.pf2-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.4rem, 1fr));
+  gap: 0.6rem;
+}
+
+.pf2-stats-wide {
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+}
+
+.pf2-stats-saves {
+  grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+  margin-bottom: 0.9rem;
+}
+
+.pf2-stat {
+  padding: 0.5rem 0.6rem 0.6rem;
+  text-align: center;
+}
+
+.pf2-stat-value {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.pf2-stats-wide .pf2-stat-value {
+  font-size: 2rem;
+}
+
+.pf2-stat-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+// A proficiency rank.
+.pf2-rank {
+  display: inline-block;
+  padding: 1px 7px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid currentColor;
+}
+
+// Named things, wrapping.
+.pf2-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pf2-chip {
+  padding: 3px 10px;
+}
+
+// Skills flow into as many columns as fit.
+.pf2-skills {
+  columns: 3 15rem;
+  column-gap: 1.75rem;
+}
+
+.pf2-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0;
+  break-inside: avoid;
+}
+
+.pf2-skill-name {
+  flex: 1;
+}
+
+.pf2-skill-value {
+  width: 2.4em;
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: right;
+}
+
+// A table whose first column heads its rows: Feats, Features, spell ranks.
+.pf2-table {
+  width: 100%;
+
+  th,
+  td {
+    padding: 0.4rem 0.6rem;
+    vertical-align: middle;
+  }
+}
+
+.pf2-table-head {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.pf2-table-end {
+  text-align: right;
+}
+
+// A wide table scrolls inside its own box on a phone.
+.pf2-scroll {
+  overflow-x: auto;
+}
+
+// A Strike: its name, attack, damage and critical, then its range, runes and traits.
+.pf2-strikes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+// Top-aligned, so the name sits level with the Attack and Damage labels and not beside their values.
+.pf2-strike {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.6rem 1.75rem;
+  padding: 0.75rem 1rem;
+
+  .trait-table {
+    margin: 0;
+  }
+}
+
+// The name, with its traits right under it.
+.pf2-strike-title {
+  display: flex;
+  flex: 1 1 15rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.pf2-strike-name {
+  font-size: 1.3rem;
+}
+
+.pf2-strike-value {
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.pf2-strike-more {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.5rem;
+}
+
+// A figure written out as a sum: 14 + 1 = 15.
+.pf2-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 0.9rem;
+}
+
+.pf2-sum-term {
+  text-align: center;
+}
+
+.pf2-sum-value,
+.pf2-sum-op {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.pf2-sum-op {
+  padding-bottom: 1.2rem;
+}
+
+.pf2-sum-total .pf2-sum-value {
+  font-size: 2.6rem;
+}
+
+// A casting source's heading over its table of ranks.
+.pf2-source-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  padding: 0.6rem 1rem;
+}
+
+.pf2-source-title {
+  flex: 1 1 16rem;
+  font-size: 1.6rem;
+  line-height: 1.1;
+
+  small {
+    display: block;
+    font-size: 0.9rem;
+  }
+}
+
+.pf2-source-value {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.pf2-source-extra {
+  padding: 0.6rem 1rem;
+}
+
+// A sentence set apart: a familiar's notes, or why a stance changes what a character Strikes with.
+.pf2-note {
+  padding: 0.85rem 1rem;
+}
+
+.pf2-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+// A familiar's banner and stats, and its picture when it has one. The layout is measured against the room the tab has,
+// not the window: the portal's margins and sidebar make that much narrower.
+.pf2-profile-pane {
+  container: pf2-pane / inline-size;
+}
+
+.pf2-portrait-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+// With a picture, on a wide tab: the picture runs from the top of the banner to the bottom of the stats beside it. A
+// picture that isn't that shape is cropped to fit, never stretched.
+.pf2-portrait-row.pf2-has-picture {
+  display: grid;
+  grid-template-areas:
+    'picture banner'
+    'picture stats';
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+
+  .pf2-familiar-picture {
+    grid-area: picture;
+  }
+
+  .pf2-banner {
+    grid-area: banner;
+  }
+
+  .pf2-stats-row {
+    grid-area: stats;
+  }
+}
+
+.pf2-familiar-picture {
+  box-sizing: border-box;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 10rem;
+  object-fit: cover;
+}
+
+// Beside the picture, the familiar's seven stats take narrower boxes, with labels to match, so they fit in one row.
+.pf2-has-picture .pf2-stats-row {
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+
+  .pf2-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+  }
+}
+
+// Too narrow for the stats beside the picture: the picture stays beside the banner, square and smaller as the tab
+// narrows, and the stats take the full width under them both.
+@container pf2-pane (max-width: 59rem) {
+  .pf2-portrait-row.pf2-has-picture {
+    grid-template-areas:
+      'picture banner'
+      'stats stats';
+    grid-template-columns: clamp(4.5rem, 22cqi, 9rem) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .pf2-has-picture .pf2-familiar-picture {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+
+  .pf2-has-picture .pf2-stats-row {
+    grid-template-columns: repeat(auto-fit, minmax(6.8rem, 1fr));
+
+    .pf2-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+    }
+  }
+}
+
+// A tab's headline figures, in one row whenever they fit and wrapping when they don't. Each box is wide enough for its
+// label, so a label never runs past its box.
+.pf2-stats-row {
+  grid-template-columns: repeat(auto-fit, minmax(6.8rem, 1fr));
+  gap: 0.5rem;
+
+  .pf2-stat {
+    min-width: 0;
+    padding-inline: 0.3rem;
+  }
+
+  .pf2-label {
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    overflow-wrap: anywhere;
+  }
+}
+
+// The Edit page's preview of the picture chosen.
+.pf2-picture-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.pf2-familiar-picture-preview {
+  flex: 0 0 10rem;
+  width: 10rem;
+  height: 10rem;
+  min-height: 0;
+}

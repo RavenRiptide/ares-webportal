@@ -1,0 +1,126 @@
+{{!-- Emblem of Ea: the Inventory tab of the profile's Pathfinder 2e section. An invested column says "—" for an item
+     without the invested trait. --}}
+{{#if this.error}}
+  <div class="alert alert-danger">{{this.error}}</div>
+{{else if this.data}}
+  {{#let this.data as |g|}}
+    <div class="pf2-stats pf2-stats-wide">
+      <div class="pf2-stat"><div class="pf2-label">Money</div><div class="pf2-stat-value">{{g.money}}</div></div>
+      {{#if g.bulk}}
+        <div class="pf2-stat">
+          <div class="pf2-label">Bulk</div>
+          <div class="pf2-stat-value">{{g.bulk.carried}} / {{g.bulk.encumbered_at}}</div>
+          <div class="pf2-stat-tag">{{if g.bulk.encumbered "Encumbered" "Unencumbered"}} · maximum {{g.bulk.maximum}}</div>
+        </div>
+      {{/if}}
+    </div>
+
+    {{#if this.empty}}
+      <p class="pf2-hint">{{g.name}} isn't carrying any items.</p>
+    {{/if}}
+
+    {{#if g.weapons.length}}
+      <div>
+        <h3>Weapons</h3>
+        <div class="pf2-scroll">
+          <table class="pf2-table">
+            <thead><tr><th>Name</th><th>Bulk</th><th>Proficiency</th><th>Equipped</th><th>Invested</th></tr></thead>
+            <tbody>
+              {{#each g.weapons as |one|}}
+                <tr>
+                  <td>
+                    {{or one.item.label one.item.name}}{{#if one.reservoir}} {{one.reservoir}}{{/if}}
+                    {{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}
+                  </td>
+                  <td>{{one.bulk}}</td><td><Pf2Rank @rank={{one.rank}} /></td>
+                  <td>{{if one.equipped "Yes" "No"}}</td><td>{{pf2-yes-no one.invested}}</td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if (or g.armor.length g.shields.length)}}
+      <div>
+        <h3>Armor and Shields</h3>
+        <div class="pf2-scroll">
+          <table class="pf2-table">
+            <thead><tr><th>Name</th><th>Bulk</th><th>Proficiency or HP</th><th>Equipped</th><th>Invested</th></tr></thead>
+            <tbody>
+              {{#each g.armor as |one|}}
+                <tr>
+                  <td>{{or one.item.label one.item.name}}{{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}</td>
+                  <td>{{one.bulk}}</td><td><Pf2Rank @rank={{one.rank}} /></td>
+                  <td>{{if one.equipped "Yes" "No"}}</td><td>{{pf2-yes-no one.invested}}</td>
+                </tr>
+              {{/each}}
+              {{#each g.shields as |one|}}
+                <tr>
+                  <td>{{or one.item.label one.item.name}}{{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}</td>
+                  <td>{{one.bulk}}</td><td>{{one.hp}}</td>
+                  <td>{{if one.equipped "Yes" "No"}}</td><td>{{pf2-yes-no one.invested}}</td>
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if g.worn.length}}
+      <div>
+        <h3>Worn Items</h3>
+        <div class="pf2-scroll">
+          <table class="pf2-table">
+            <thead><tr><th>Name</th><th>Bulk</th><th>Invested</th></tr></thead>
+            <tbody>
+              {{#each g.worn as |one|}}
+                <tr><td>{{or one.item.label one.item.name}}{{if one.inert " (inert)"}}</td><td>{{one.bulk}}</td><td>{{pf2-yes-no one.invested}}</td></tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if this.carried.length}}
+      <div>
+        <h3>Gear and Consumables</h3>
+        <div class="pf2-scroll">
+          <table class="pf2-table">
+            <thead><tr><th>Item</th><th>Kind</th><th>Quantity</th></tr></thead>
+            <tbody>
+              {{#each this.carried as |one|}}
+                <tr><td>{{or one.item.label one.item.name}}</td><td>{{one.kind}}</td><td>{{one.quantity}}</td></tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if g.bags.length}}
+      <div>
+        <h3>Bags</h3>
+        {{#each g.bags as |bag|}}
+          <div class="pf2-scroll">
+            <table class="pf2-table">
+              <thead><tr><th>{{or bag.item.label bag.item.name}}</th><th class="pf2-table-end">Load {{bag.load}}</th></tr></thead>
+              <tbody>
+                {{#each bag.contents as |one|}}
+                  <tr><td>{{or one.item.label one.item.name}}</td><td class="pf2-table-end">{{one.quantity}}</td></tr>
+                {{else}}
+                  <tr><td colspan="2">Empty</td></tr>
+                {{/each}}
+              </tbody>
+            </table>
+          </div>
+        {{/each}}
+      </div>
+    {{/if}}
+  {{/let}}
+{{else}}
+  <p class="pf2-hint">Loading…</p>
+{{/if}}

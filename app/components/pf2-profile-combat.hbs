@@ -1,0 +1,121 @@
+{{!-- Emblem of Ea: the Combat tab of the profile's Pathfinder 2e section. --}}
+{{#if this.error}}
+  <div class="alert alert-danger">{{this.error}}</div>
+{{else if this.data}}
+  {{#let this.data as |c|}}
+    <div class="pf2-stats pf2-stats-row">
+      <div class="pf2-stat"><div class="pf2-label">HP</div><div class="pf2-stat-value">{{or c.hp "—"}}</div></div>
+      <div class="pf2-stat"><div class="pf2-label">AC</div><div class="pf2-stat-value">{{c.ac}}</div></div>
+      {{#if c.ac_with_shield}}
+        <div class="pf2-stat"><div class="pf2-label">AC with shield raised</div><div class="pf2-stat-value">{{c.ac_with_shield}}</div></div>
+      {{/if}}
+      {{#if c.perception}}
+        <div class="pf2-stat"><div class="pf2-label">Perception</div><div class="pf2-stat-value">{{pf2-signed c.perception.value}}</div><Pf2Rank @rank={{c.perception.rank}} /></div>
+      {{/if}}
+      {{#if c.class_dc}}
+        <div class="pf2-stat"><div class="pf2-label">Class DC</div><div class="pf2-stat-value">{{c.class_dc.value}}</div><Pf2Rank @rank={{c.class_dc.rank}} /></div>
+      {{/if}}
+      {{#each c.archetype_dcs as |dc|}}
+        <div class="pf2-stat"><div class="pf2-label">{{dc.name}} DC</div><div class="pf2-stat-value">{{dc.value}}</div><Pf2Rank @rank={{dc.rank}} /></div>
+      {{/each}}
+    </div>
+
+    {{#if c.strike_note}}
+      <div class="pf2-note">{{c.strike_note}}</div>
+    {{/if}}
+
+    <div class="pf2-strikes">
+      <h3>Weapons</h3>
+      {{#each c.weapons as |strike|}}
+        <div class="pf2-strike">
+          <div class="pf2-strike-title">
+            <div class="pf2-strike-name">{{strike.name}}{{#if strike.item.label}} <small>{{strike.item.name}}</small>{{/if}}</div>
+            <Pf2Traits @traits={{strike.traits}} />
+          </div>
+          <div class="pf2-strike-figure"><div class="pf2-label">Attack</div><div class="pf2-strike-value">{{pf2-signed strike.attack}} <Pf2Rank @rank={{strike.rank}} /></div></div>
+          <div class="pf2-strike-figure"><div class="pf2-label">Damage</div><div class="pf2-strike-value">{{strike.damage}}</div></div>
+          <div class="pf2-strike-figure"><div class="pf2-label">Critical</div><div class="pf2-strike-value">{{strike.critical}}</div></div>
+          {{#if (or strike.range strike.runes.length)}}
+            <div class="pf2-strike-more">
+              {{#if strike.range}}<span><span class="pf2-label">Range</span> {{strike.range}} ft.</span>{{/if}}
+              {{#if strike.runes.length}}<span><span class="pf2-label">Runes</span> {{pf2-join strike.runes}}</span>{{/if}}
+            </div>
+          {{/if}}
+        </div>
+      {{else}}
+        <p class="pf2-hint">No weapons equipped.</p>
+      {{/each}}
+    </div>
+
+    {{#if c.unarmed.length}}
+      <div class="pf2-strikes">
+        <h3>Unarmed Attacks</h3>
+        {{#each c.unarmed as |strike|}}
+          <div class="pf2-strike">
+            <div class="pf2-strike-title">
+              <div class="pf2-strike-name">{{strike.name}}</div>
+              <Pf2Traits @traits={{strike.traits}} />
+            </div>
+            <div class="pf2-strike-figure"><div class="pf2-label">Attack</div><div class="pf2-strike-value">{{pf2-signed strike.attack}} <Pf2Rank @rank={{strike.rank}} /></div></div>
+            <div class="pf2-strike-figure"><div class="pf2-label">Damage</div><div class="pf2-strike-value">{{strike.damage}}{{#if strike.materials.length}} ({{pf2-join strike.materials}}){{/if}}</div></div>
+            {{#if strike.source}}
+              <div class="pf2-strike-more"><span><span class="pf2-label">From</span> {{strike.source}}</span></div>
+            {{/if}}
+          </div>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if c.crit_spec.length}}
+      <div>
+        <h3>Critical Specialization</h3>
+        <p class="pf2-hint">Applies on a critical hit.{{#if c.crit_spec_sources.length}} Granted by {{pf2-join c.crit_spec_sources}}.{{/if}}</p>
+        <table class="pf2-table">
+          <tbody>
+            {{#each c.crit_spec as |row|}}
+              <tr><th scope="row" class="pf2-table-head">{{row.group}}</th><td><div class="pf2-hint">{{pf2-join row.weapons}}</div>{{row.effect}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    {{/if}}
+
+    <div>
+      <h3>Armor Class</h3>
+      <div class="pf2-sum">
+        <div class="pf2-sum-term"><div class="pf2-sum-value">{{c.ac_breakdown.base}}</div><div class="pf2-label">{{c.ac_breakdown.basis}}</div></div>
+        {{#each c.ac_breakdown.terms as |term|}}
+          <div class="pf2-sum-op">{{if (lt term.value 0) "−" "+"}}</div>
+          <div class="pf2-sum-term"><div class="pf2-sum-value">{{pf2-abs term.value}}</div><div class="pf2-label">{{term.label}}</div></div>
+        {{/each}}
+        <div class="pf2-sum-op">=</div>
+        <div class="pf2-sum-term pf2-sum-total"><div class="pf2-sum-value">{{c.ac_breakdown.total}}</div><div class="pf2-label">AC</div></div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Saves and Resistances</h3>
+      <div class="pf2-stats pf2-stats-saves">
+        {{#each c.saves as |save|}}
+          <div class="pf2-stat"><div class="pf2-label">{{save.name}}</div><div class="pf2-stat-value">{{pf2-signed save.value}}</div><Pf2Rank @rank={{save.rank}} /></div>
+        {{/each}}
+      </div>
+      <div class="pf2-flow">
+        {{#each c.iwr as |row|}}
+          <div class="pf2-flow-item"><div class="pf2-label">{{row.label}}</div><div>{{row.value}}</div></div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div>
+      <h3>Movement</h3>
+      <div class="pf2-flow">
+        <div class="pf2-flow-item"><div class="pf2-label">Speed</div><div>{{c.movement.speed}}</div></div>
+        <div class="pf2-flow-item"><div class="pf2-label">Special movement</div><div>{{or c.movement.special "None"}}</div></div>
+        <div class="pf2-flow-item"><div class="pf2-label">Conditional movement</div><div>{{or c.movement.conditional "None"}}</div></div>
+      </div>
+    </div>
+  {{/let}}
+{{else}}
+  <p class="pf2-hint">Loading…</p>
+{{/if}}

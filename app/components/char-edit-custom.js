@@ -13,7 +13,12 @@ export default Component.extend({
     // Return a hash containing your data.  Character data will be in 'char'.  For example:
     // 
     // return { goals: this.get('char.custom.goals') };
-    return { looking_for_rp_announce: this.get('char.custom.looking_for_rp_announce')
+    let data = { looking_for_rp_announce: this.get('char.custom.looking_for_rp_announce')
     };
+
+    // Emblem of Ea: Custom Ares change: the familiar's picture, by its file name; blank clears it (pf2e)
+    if (this.get('char.custom.pf2_familiar')) data.pf2_familiar_image = this.get('char.custom.pf2_familiar.image.name') || '';
+
+    return data;
   }
 });

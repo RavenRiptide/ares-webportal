@@ -1,0 +1,9 @@
+{{!-- Emblem of Ea: named things on a sheet - feats, features, spells, languages - shown by name. Each is { name, kind, label };
+     the label, when there is one, is how the sheet shows it. @none is what an empty list says. --}}
+{{#if @items.length}}
+  <div class="pf2-chips">
+    {{#each @items as |item|}}<span class="pf2-chip {{if @dim 'pf2-chip-dim'}}">{{or item.label item.name}}</span>{{/each}}
+  </div>
+{{else}}
+  {{or @none "None"}}
+{{/if}}

@@ -1,0 +1,37 @@
+import Component from '@glimmer/component';
+import { tracked } from '@glimmer/tracking';
+import { action } from '@ember/object';
+
+// Emblem of Ea: the Pathfinder 2e section of a character's profile. `char.custom.pf2` says which tabs the character has;
+// without it the section isn't drawn. A tab loads the first time it is opened and stays loaded.
+const TABS = [
+  { key: 'sheet', label: 'Sheet' },
+  { key: 'combat', label: 'Combat' },
+  { key: 'spells', label: 'Spells' },
+  { key: 'inventory', label: 'Inventory' },
+  { key: 'familiar', label: 'Familiar' },
+];
+
+export default class Pf2Profile extends Component {
+  @tracked active = 'sheet';
+  @tracked opened = ['sheet'];
+
+  get flags() {
+    return this.args.char?.custom?.pf2;
+  }
+
+  get tabs() {
+    let flags = this.flags || {};
+    return TABS.filter((tab) => flags[tab.key]).map((tab) => ({
+      ...tab,
+      active: tab.key === this.active,
+      opened: this.opened.includes(tab.key),
+    }));
+  }
+
+  @action
+  show(key) {
+    this.active = key;
+    if (!this.opened.includes(key)) this.opened = [...this.opened, key];
+  }
+}

@@ -1,0 +1,29 @@
+{{!-- Emblem of Ea: the Pathfinder 2e section of a character's profile, with a tab for each part of their sheet they have. --}}
+{{#if this.flags}}
+  <section class="pf2-profile" aria-labelledby="pf2-profile-title">
+    <h2 id="pf2-profile-title">Pathfinder 2e</h2>
+
+    <ul class="nav nav-tabs" role="tablist">
+      {{#each this.tabs as |tab|}}
+        <li class="nav-item" role="presentation">
+          <button type="button" class="nav-link {{if tab.active 'active'}}" role="tab" aria-selected={{if tab.active "true" "false"}}
+                  aria-controls="pf2-profile-{{tab.key}}" {{on "click" (fn this.show tab.key)}}>{{tab.label}}</button>
+        </li>
+      {{/each}}
+    </ul>
+
+    <div class="tab-content">
+      {{#each this.tabs as |tab|}}
+        {{#if tab.opened}}
+          <div id="pf2-profile-{{tab.key}}" class="tab-pane pf2-profile-pane {{if tab.active 'active'}}" role="tabpanel">
+            {{#if (eq tab.key "sheet")}}<Pf2ProfileSheet @char={{@char}} />{{/if}}
+            {{#if (eq tab.key "combat")}}<Pf2ProfileCombat @char={{@char}} />{{/if}}
+            {{#if (eq tab.key "spells")}}<Pf2ProfileSpells @char={{@char}} />{{/if}}
+            {{#if (eq tab.key "inventory")}}<Pf2ProfileInventory @char={{@char}} />{{/if}}
+            {{#if (eq tab.key "familiar")}}<Pf2ProfileFamiliar @char={{@char}} />{{/if}}
+          </div>
+        {{/if}}
+      {{/each}}
+    </div>
+  </section>
+{{/if}}

@@ -1,0 +1,100 @@
+{{!-- Emblem of Ea: the Spells tab of the profile's Pathfinder 2e section. --}}
+{{#if this.error}}
+  <div class="alert alert-danger">{{this.error}}</div>
+{{else if this.data}}
+  {{#each this.sources as |source|}}
+    <div class="pf2-source">
+      <div class="pf2-source-head">
+        <div class="pf2-source-title">{{source.name}}{{if source.archetype " (archetype)"}}<small>{{source.about}}</small></div>
+        <div class="pf2-source-figure"><div class="pf2-label">Spell attack</div><div class="pf2-source-value">{{pf2-signed source.attack}} <Pf2Rank @rank={{source.rank}} /></div></div>
+        <div class="pf2-source-figure"><div class="pf2-label">Spell DC</div><div class="pf2-source-value">{{source.dc}}</div></div>
+      </div>
+      {{#if (or source.divine_font source.deity_spells.length)}}
+        <div class="pf2-flow pf2-source-extra">
+          {{#if source.divine_font}}<div class="pf2-flow-item"><div class="pf2-label">Divine font</div><div>{{source.divine_font}}</div></div>{{/if}}
+          {{#if source.deity_spells.length}}<div class="pf2-flow-item"><div class="pf2-label">Deity's cleric spells</div><Pf2Items @items={{source.deity_spells}} /></div>{{/if}}
+        </div>
+      {{/if}}
+      {{#if source.ranks.length}}
+        <div class="pf2-scroll">
+          <table class="pf2-table">
+            <thead>
+              <tr>
+                <th>Rank</th><th>Slots</th>
+                {{#if source.prepared}}<th>Prepared today</th>{{/if}}
+                {{#if source.column}}<th>{{source.column}}</th>{{/if}}
+              </tr>
+            </thead>
+            <tbody>
+              {{#each source.ranks as |rank|}}
+                <tr>
+                  <th scope="row" class="pf2-table-head">{{pf2-spell-rank rank.rank}}</th>
+                  <td>{{if rank.slots rank.slots "—"}}</td>
+                  {{#if source.prepared}}<td><Pf2Items @items={{rank.prepared}} /></td>{{/if}}
+                  {{#if source.column}}
+                    <td>
+                      {{#if source.prepared}}
+                        <Pf2Items @items={{rank.others}} @dim={{true}} />
+                      {{else if rank.listed.length}}
+                        <div class="pf2-chips">
+                          {{#each rank.listed as |spell|}}
+                            <span class="pf2-chip">{{spell.name}}{{#if spell.signature}} <span class="pf2-rank pf2-rank-signature">signature</span>{{/if}}</span>
+                          {{/each}}
+                        </div>
+                      {{else}}
+                        None
+                      {{/if}}
+                    </td>
+                  {{/if}}
+                </tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      {{/if}}
+    </div>
+  {{/each}}
+
+  {{#if this.data.focus.entries.length}}
+    <div>
+      <h3>Focus Spells <span class="pf2-hint">({{this.data.focus.pool}} {{if (eq this.data.focus.pool 1) "Focus Point" "Focus Points"}})</span></h3>
+      <table class="pf2-table">
+        <tbody>
+          {{#each this.data.focus.entries as |entry|}}
+            <tr>
+              <th scope="row" class="pf2-table-head">{{entry.label}}{{#if entry.dc}}<div class="pf2-hint">DC {{entry.dc}}</div>{{/if}}</th>
+              <td>
+                {{#if entry.cantrips.length}}<div class="pf2-label">Cantrips</div><Pf2Items @items={{entry.cantrips}} />{{/if}}
+                {{#if entry.spells.length}}<div class="pf2-label">Spells</div><Pf2Items @items={{entry.spells}} />{{/if}}
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  {{/if}}
+
+  {{#if this.hasInnate}}
+    <div>
+      <h3>Innate and Adapted Spells</h3>
+      <table class="pf2-table">
+        <tbody>
+          {{#each this.data.innate as |grant|}}
+            <tr>
+              <th scope="row" class="pf2-table-head">Innate</th>
+              <td>{{if grant.spell grant.spell.name "Not chosen yet"}} <span class="pf2-hint">({{pf2-spell-rank grant.rank}}, {{grant.tradition}})</span></td>
+            </tr>
+          {{/each}}
+          {{#each this.data.adapted as |one|}}
+            <tr>
+              <th scope="row" class="pf2-table-head">Adapted</th>
+              <td>{{one.spell.name}} <span class="pf2-hint">({{pf2-spell-rank one.rank}}, originally {{one.tradition}}{{if one.source (concat ", " one.source)}})</span></td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  {{/if}}
+{{else}}
+  <p class="pf2-hint">Loading…</p>
+{{/if}}

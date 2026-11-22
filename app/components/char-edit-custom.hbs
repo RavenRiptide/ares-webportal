@@ -5,3 +5,6 @@ Announce to the game when Looking for RP?
 <Input @type="checkbox" @checked={{this.char.custom.looking_for_rp_announce}} />
 
 </div>
+
+{{!-- Emblem of Ea: Custom Ares change: the Familiar tab, for choosing the familiar's picture (pf2e) --}}
+{{#if this.char.custom.pf2_familiar}}<Pf2FamiliarPictureEdit @char={{this.char}} />{{/if}}

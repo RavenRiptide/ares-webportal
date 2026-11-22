@@ -1,0 +1,159 @@
+{{!-- Emblem of Ea: the Sheet tab of the profile's Pathfinder 2e section. --}}
+{{#if this.error}}
+  <div class="alert alert-danger">{{this.error}}</div>
+{{else if this.data}}
+  {{#let this.data as |s|}}
+    <div class="pf2-banner">
+      <div class="pf2-banner-text">
+        <div class="pf2-banner-title">{{s.identity.charclass}} {{s.level}}</div>
+        <div class="pf2-banner-sub">{{this.summary}}</div>
+      </div>
+      <Pf2Traits @traits={{s.traits}} @size={{s.size}} />
+    </div>
+
+    <div class="pf2-flow pf2-flow-under">
+      <div class="pf2-flow-item"><div class="pf2-label">Ancestry</div><div>{{s.identity.ancestry}}</div></div>
+      <div class="pf2-flow-item"><div class="pf2-label">Heritage</div><div>{{or s.identity.heritage "None"}}</div></div>
+      <div class="pf2-flow-item"><div class="pf2-label">Background</div><div>{{s.identity.background}}</div></div>
+      <div class="pf2-flow-item"><div class="pf2-label">Class</div><div>{{s.identity.charclass}} {{s.level}}</div></div>
+      {{#if s.identity.subclass}}
+        <div class="pf2-flow-item"><div class="pf2-label">{{s.identity.subclass_label}}</div><div>{{this.subclass}}</div></div>
+      {{/if}}
+      <div class="pf2-flow-item"><div class="pf2-label">Archetypes</div><div>{{if s.identity.archetypes.length (pf2-join s.identity.archetypes) "None"}}</div></div>
+      <div class="pf2-flow-item"><div class="pf2-label">Faith</div><div>{{or s.identity.faith "None"}}</div></div>
+      <div class="pf2-flow-item"><div class="pf2-label">Region</div><div>{{or s.identity.region "None"}}</div></div>
+      <div class="pf2-flow-item"><div class="pf2-label">Deity</div><div>{{or s.identity.deity "None"}}</div></div>
+      <div class="pf2-flow-item"><div class="pf2-label">Alignment</div><div>{{or s.identity.alignment "None"}}</div></div>
+      {{#if s.identity.sanctification}}
+        <div class="pf2-flow-item"><div class="pf2-label">Sanctification</div><div>{{s.identity.sanctification}}</div></div>
+      {{/if}}
+    </div>
+
+    <div class="pf2-stats pf2-stats-row">
+      <div class="pf2-stat"><div class="pf2-label">HP</div><div class="pf2-stat-value">{{or s.defenses.hp "—"}}</div></div>
+      <div class="pf2-stat"><div class="pf2-label">AC</div><div class="pf2-stat-value">{{s.defenses.ac}}</div></div>
+      {{#if s.defenses.perception}}
+        <div class="pf2-stat"><div class="pf2-label">Perception</div><div class="pf2-stat-value">{{pf2-signed s.defenses.perception.value}}</div><Pf2Rank @rank={{s.defenses.perception.rank}} /></div>
+      {{/if}}
+      {{#if s.defenses.class_dc}}
+        <div class="pf2-stat"><div class="pf2-label">Class DC</div><div class="pf2-stat-value">{{s.defenses.class_dc.value}}</div><Pf2Rank @rank={{s.defenses.class_dc.rank}} /></div>
+      {{/if}}
+      {{#each s.defenses.archetype_dcs as |dc|}}
+        <div class="pf2-stat"><div class="pf2-label">{{dc.name}} DC</div><div class="pf2-stat-value">{{dc.value}}</div><Pf2Rank @rank={{dc.rank}} /></div>
+      {{/each}}
+      {{#each s.defenses.saves as |save|}}
+        <div class="pf2-stat"><div class="pf2-label">{{save.name}}</div><div class="pf2-stat-value">{{pf2-signed save.value}}</div><Pf2Rank @rank={{save.rank}} /></div>
+      {{/each}}
+    </div>
+
+    <div>
+      <h3>Attributes</h3>
+      <div class="pf2-stats pf2-stats-row">
+        {{#each s.attributes as |attribute|}}
+          <div class="pf2-stat {{if attribute.key 'pf2-stat-key'}}">
+            <div class="pf2-label">{{attribute.name}}</div>
+            <div class="pf2-stat-value">{{pf2-signed attribute.modifier}}</div>
+            {{#if attribute.key}}<div class="pf2-stat-tag">Key</div>{{/if}}
+            {{#if attribute.apex}}<div class="pf2-stat-tag">Apex</div>{{/if}}
+            {{#if attribute.partial}}<div class="pf2-stat-tag">Partial boost</div>{{/if}}
+          </div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div>
+      <h3>Movement, Senses, and Resistances</h3>
+      <div class="pf2-flow">
+        <div class="pf2-flow-item"><div class="pf2-label">Speed</div><div>{{s.movement.speed}}</div></div>
+        <div class="pf2-flow-item"><div class="pf2-label">Special movement</div><div>{{or s.movement.special "None"}}</div></div>
+        {{#if s.movement.conditional}}
+          <div class="pf2-flow-item"><div class="pf2-label">Conditional movement</div><div>{{s.movement.conditional}}</div></div>
+        {{/if}}
+        <div class="pf2-flow-item"><div class="pf2-label">Senses and special abilities</div><div>{{if s.senses.length (pf2-join s.senses) "None"}}</div></div>
+        {{#each s.iwr as |row|}}
+          <div class="pf2-flow-item"><div class="pf2-label">{{row.label}}</div><div>{{row.value}}</div></div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div>
+      <h3>Proficiencies</h3>
+      <div class="pf2-flow">
+        <div class="pf2-flow-item">
+          <div class="pf2-label">Weapons</div>
+          <div>{{#each s.proficiencies.weapons as |one index|}}{{if index " · "}}{{one.name}} <Pf2Rank @rank={{one.rank}} />{{else}}None{{/each}}</div>
+        </div>
+        {{#if s.proficiencies.individual.length}}
+          <div class="pf2-flow-item">
+            <div class="pf2-label">Individual weapons</div>
+            <div>{{#each s.proficiencies.individual as |one index|}}{{if index " · "}}{{one.name}}{{if one.deity " (deity weapon)"}} <Pf2Rank @rank={{one.rank}} />{{/each}}</div>
+          </div>
+        {{/if}}
+        {{#each this.groups as |group|}}
+          <div class="pf2-flow-item"><div class="pf2-label">{{group.name}}</div><div>{{group.ranks}}</div></div>
+        {{/each}}
+        <div class="pf2-flow-item">
+          <div class="pf2-label">Armor</div>
+          <div>{{#each s.proficiencies.armor as |one index|}}{{if index " · "}}{{one.name}} <Pf2Rank @rank={{one.rank}} />{{else}}None{{/each}}</div>
+        </div>
+      </div>
+      <p class="pf2-hint">Attack and damage for each weapon are on the Combat tab.</p>
+    </div>
+
+    <div>
+      <h3>Skills</h3>
+      {{#if s.skills.length}}
+        <div class="pf2-skills">
+          {{#each s.skills as |skill|}}
+            <div class="pf2-skill"><span class="pf2-skill-name">{{skill.name}}</span><span class="pf2-skill-value">{{pf2-signed skill.value}}</span><Pf2Rank @rank={{skill.rank}} /></div>
+          {{/each}}
+        </div>
+      {{else}}
+        None
+      {{/if}}
+    </div>
+
+    <div>
+      <h3>Feats</h3>
+      {{#if s.feats.length}}
+        <table class="pf2-table">
+          <tbody>
+            {{#each s.feats as |group|}}
+              <tr><th scope="row" class="pf2-table-head">{{group.type}}</th><td><Pf2Items @items={{group.items}} /></td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+      {{else}}
+        None
+      {{/if}}
+    </div>
+
+    <div>
+      <h3>Features</h3>
+      <table class="pf2-table">
+        <tbody>
+          <tr><th scope="row" class="pf2-table-head">Class</th><td><Pf2Items @items={{s.features.class}} /></td></tr>
+          {{#if s.features.archetype.length}}
+            <tr><th scope="row" class="pf2-table-head">Archetype</th><td><Pf2Items @items={{s.features.archetype}} /></td></tr>
+          {{/if}}
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <h3>Languages</h3>
+      <Pf2Items @items={{s.languages}} />
+    </div>
+
+    {{#if s.known_for.length}}
+      <div>
+        <h3>Known For</h3>
+        <ul class="pf2-list">
+          {{#each s.known_for as |line|}}<li>{{line}}</li>{{/each}}
+        </ul>
+      </div>
+    {{/if}}
+  {{/let}}
+{{else}}
+  <p class="pf2-hint">Loading…</p>
+{{/if}}

@@ -1,0 +1,109 @@
+{{!-- Emblem of Ea: the Familiar tab of the profile's Pathfinder 2e section. --}}
+{{#if this.error}}
+  <div class="alert alert-danger">{{this.error}}</div>
+{{else if this.data}}
+  {{#let this.data as |f|}}
+    {{!-- The picture, when there is one, sits beside the banner: on a wide screen beside the stats as well, on a narrow
+         one smaller, with the stats underneath. --}}
+    <div class="pf2-portrait-row {{if f.image 'pf2-has-picture'}}">
+      {{#if f.image}}
+        <img src="/game/uploads/{{f.image}}" alt={{f.name}} class="pf2-familiar-picture">
+      {{/if}}
+
+      <div class="pf2-banner">
+        <div class="pf2-banner-text">
+          <div class="pf2-banner-title">{{f.name}}</div>
+          <div class="pf2-banner-sub">{{this.summary}}</div>
+        </div>
+        <Pf2Traits @traits={{f.traits}} @size={{f.size}} />
+      </div>
+
+      <div class="pf2-stats pf2-stats-row">
+        <div class="pf2-stat"><div class="pf2-label">HP</div><div class="pf2-stat-value">{{f.hp}}</div></div>
+        <div class="pf2-stat"><div class="pf2-label">AC</div><div class="pf2-stat-value">{{f.ac}}</div></div>
+        <div class="pf2-stat"><div class="pf2-label">Perception</div><div class="pf2-stat-value">{{pf2-signed f.perception}}</div></div>
+        <div class="pf2-stat"><div class="pf2-label">Attack</div><div class="pf2-stat-value">{{pf2-signed f.attack}}</div></div>
+        {{#each f.saves as |save|}}
+          <div class="pf2-stat"><div class="pf2-label">{{save.name}}</div><div class="pf2-stat-value">{{pf2-signed save.value}}</div></div>
+        {{/each}}
+      </div>
+    </div>
+
+    <div>
+      <h3>Basic Information</h3>
+      <div class="pf2-flow">
+        <div class="pf2-flow-item"><div class="pf2-label">Species</div><div>{{f.species}}</div></div>
+        <div class="pf2-flow-item"><div class="pf2-label">Form</div><div>{{f.form}}</div></div>
+        <div class="pf2-flow-item"><div class="pf2-label">Source</div><div>{{f.source}}</div></div>
+        <div class="pf2-flow-item"><div class="pf2-label">Speed</div><div>{{if f.speed (concat f.speed " feet") "None"}}</div></div>
+        <div class="pf2-flow-item"><div class="pf2-label">Special movement</div><div>{{or this.movement "None"}}</div></div>
+        <div class="pf2-flow-item"><div class="pf2-label">Senses</div><div>{{if f.senses.length (pf2-join f.senses) "None"}}</div></div>
+        {{#if f.resistances.length}}<div class="pf2-flow-item"><div class="pf2-label">Resistances</div><div>{{pf2-join f.resistances}}</div></div>{{/if}}
+        {{#if f.weaknesses.length}}<div class="pf2-flow-item"><div class="pf2-label">Weaknesses</div><div>{{pf2-join f.weaknesses}}</div></div>{{/if}}
+        {{#if f.immunities.length}}<div class="pf2-flow-item"><div class="pf2-label">Immunities</div><div>{{pf2-join f.immunities}}</div></div>{{/if}}
+      </div>
+    </div>
+
+    <div>
+      <h3>Skills</h3>
+      <div class="pf2-skills">
+        {{#each f.skills as |skill|}}
+          <div class="pf2-skill"><span class="pf2-skill-name">{{skill.name}}{{if skill.skilled " (Skilled)"}}</span><span class="pf2-skill-value">{{pf2-signed skill.value}}</span></div>
+        {{/each}}
+        <div class="pf2-skill"><span class="pf2-skill-name">All other skills</span><span class="pf2-skill-value">{{pf2-signed f.other_skills}}</span></div>
+      </div>
+    </div>
+
+    {{#if f.pet_abilities}}
+      <div>
+        <h3>Pet Abilities</h3>
+        <Pf2Items @items={{f.pet_abilities}} />
+      </div>
+    {{/if}}
+
+    {{#if f.specific}}
+      <div>
+        <h3>{{f.specific.name.name}} <span class="pf2-hint">({{f.specific.uses}} of {{f.name}}'s {{f.specific.count}} abilities)</span></h3>
+        <table class="pf2-table">
+          <tbody>
+            <tr><th scope="row" class="pf2-table-head">Gives</th><td><Pf2Items @items={{f.specific.gives}} /></td></tr>
+            {{#if f.specific.specials.length}}
+              <tr><th scope="row" class="pf2-table-head">Its own abilities</th><td>{{pf2-join f.specific.specials}}</td></tr>
+            {{/if}}
+          </tbody>
+        </table>
+      </div>
+    {{/if}}
+
+    {{#if this.today}}
+      <div>
+        <h3>Abilities Today <span class="pf2-hint">({{this.today.picked}} of {{this.today.budget}})</span></h3>
+        <table class="pf2-table">
+          <tbody>
+            {{#if this.today.none}}
+              <tr><th scope="row" class="pf2-table-head">Today</th><td>None chosen yet.</td></tr>
+            {{/if}}
+            {{#if this.today.familiar.length}}<tr><th scope="row" class="pf2-table-head">Familiar</th><td><Pf2Items @items={{this.today.familiar}} /></td></tr>{{/if}}
+            {{#if this.today.master.length}}<tr><th scope="row" class="pf2-table-head">Master</th><td><Pf2Items @items={{this.today.master}} /></td></tr>{{/if}}
+            {{#if this.today.patron}}<tr><th scope="row" class="pf2-table-head">Patron</th><td><span class="pf2-chip">{{this.today.patron.name}}</span></td></tr>{{/if}}
+            {{#if this.today.free.length}}<tr><th scope="row" class="pf2-table-head">Free</th><td><Pf2Items @items={{this.today.free}} /></td></tr>{{/if}}
+          </tbody>
+        </table>
+      </div>
+    {{/if}}
+
+    {{#if f.spells}}
+      <div>
+        <h3>Spells</h3>
+        <div class="pf2-note">{{f.spells.text}}</div>
+      </div>
+    {{/if}}
+
+    <div>
+      <h3>Notes</h3>
+      <div class="pf2-note">{{f.notes}}</div>
+    </div>
+  {{/let}}
+{{else}}
+  <p class="pf2-hint">Loading…</p>
+{{/if}}

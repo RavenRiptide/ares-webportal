@@ -1,0 +1,23 @@
+{{!-- Emblem of Ea: the Formulas tab of the profile's Pathfinder 2e section. A formula whose item the catalogue no longer
+     holds comes last, with no level. --}}
+{{#if this.error}}
+  <div class="alert alert-danger">{{this.error}}</div>
+{{else if this.data}}
+  {{#each this.data.catalogues as |catalogue|}}
+    <div>
+      <h3>{{catalogue.label}}</h3>
+      <table class="pf2-table">
+        <tbody>
+          {{#each catalogue.levels as |row|}}
+            <tr>
+              <th scope="row" class="pf2-table-head">{{if (eq row.level null) "Unknown level" (concat "Level " row.level)}}</th>
+              <td><Pf2Items @items={{row.formulas}} /></td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+  {{/each}}
+{{else}}
+  <p class="pf2-hint">Loading…</p>
+{{/if}}

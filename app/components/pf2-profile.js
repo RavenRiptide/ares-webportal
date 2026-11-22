@@ -9,6 +9,7 @@ const TABS = [
   { key: 'combat', label: 'Combat' },
   { key: 'spells', label: 'Spells' },
   { key: 'inventory', label: 'Inventory' },
+  { key: 'formulas', label: 'Formulas' },
   { key: 'familiar', label: 'Familiar' },
 ];
 

@@ -1,0 +1,142 @@
+{{!-- Emblem of Ea: the Pathfinder Compendium - every spell, feat, item, action and condition in the game, with filters. --}}
+{{page-title "Pathfinder Compendium"}}
+
+<h1>Pathfinder Compendium</h1>
+
+<p>Look up any spell, feat, item, action, or condition in Emblem of Ea. Choose filters to narrow the list, then select a name to read its full description.</p>
+
+<a data-bs-toggle="collapse" href="#pf2CompendiumFilters" class="btn btn-secondary btn-collapse" role="button" aria-controls="pf2CompendiumFilters">Show/Hide Filters</a>
+
+<div id="pf2CompendiumFilters" class="card-collapse collapse show">
+  <div class="form-item">
+    <div class="form-item-label"><label for="pf2-compendium-kind">Show:</label></div>
+    <div class="form-item-entry">
+      <select id="pf2-compendium-kind" {{on "change" (fn this.setFilter "kind")}}>
+        {{#each this.kinds as |one|}}<option value={{one.value}} selected={{eq one.value this.kind}}>{{one.label}}</option>{{/each}}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-item">
+    <div class="form-item-label"><label for="pf2-compendium-name">Name:</label></div>
+    <div class="form-item-entry">
+      <input id="pf2-compendium-name" type="search" size="25" value={{this.q}} {{on "input" this.typed}} {{on "change" this.checkName}} />
+    </div>
+  </div>
+
+  {{#if this.hasLevels}}
+    <div class="form-item">
+      <div class="form-item-label"><label for="pf2-compendium-lmin">{{this.levelLabel}}:</label></div>
+      <div class="form-item-entry">
+        <input id="pf2-compendium-lmin" type="number" min="0" max="25" class="pf2-compendium-number" value={{this.lmin}} {{on "change" (fn this.setFilter "lmin")}} />
+        to
+        <input type="number" min="0" max="25" class="pf2-compendium-number" aria-label="Highest {{this.levelLabel}}" value={{this.lmax}} {{on "change" (fn this.setFilter "lmax")}} />
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if this.tagOptions.length}}
+    <div class="form-item">
+      <div class="form-item-label"><label for="pf2-compendium-tag">{{this.tagLabel}}:</label></div>
+      <div class="form-item-entry">
+        <select id="pf2-compendium-tag" {{on "change" (fn this.setFilter "tradition")}}>
+          <option value="" selected={{eq this.tradition ""}}>Any</option>
+          {{#each this.tagOptions as |one|}}<option value={{one}} selected={{eq one this.tradition}}>{{one}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if this.hasTraits}}
+    <div class="form-item">
+      <div class="form-item-label"><label for="pf2-compendium-trait">Trait:</label></div>
+      <div class="form-item-entry">
+        <select id="pf2-compendium-trait" {{on "change" (fn this.setFilter "trait")}}>
+          <option value="" selected={{eq this.trait ""}}>Any</option>
+          {{#each this.traitOptions as |one|}}<option value={{one}} selected={{eq one this.trait}}>{{pf2-trait-label one}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if this.hasActions}}
+    <div class="form-item">
+      <div class="form-item-label"><label for="pf2-compendium-action">Actions:</label></div>
+      <div class="form-item-entry">
+        <select id="pf2-compendium-action" {{on "change" (fn this.setFilter "action")}}>
+          <option value="" selected={{eq this.action ""}}>Any</option>
+          {{#each this.actions as |one|}}<option value={{one.value}} selected={{eq one.value this.action}}>{{one.label}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if this.hasTraits}}
+    <div class="form-item">
+      <div class="form-item-label"><label for="pf2-compendium-rarity">Rarity:</label></div>
+      <div class="form-item-entry">
+        <select id="pf2-compendium-rarity" {{on "change" (fn this.setFilter "rarity")}}>
+          <option value="" selected={{eq this.rarity ""}}>Any</option>
+          {{#each this.rarities as |one|}}<option value={{one}} selected={{eq one this.rarity}}>{{pf2-trait-label one}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  {{/if}}
+
+  <div class="action-buttons">
+    <button type="button" class="btn btn-secondary" {{on "click" this.clear}}>Clear Filters</button>
+  </div>
+</div>
+
+<hr>
+
+{{!-- The count sits above the grid so the card's top lines up with the table's. --}}
+{{#if this.results.length}}
+  <p class="pf2-hint" aria-live="polite">Showing {{this.visible.length}} of {{this.results.length}} {{this.noun}}.</p>
+{{/if}}
+
+<div class="pf2-compendium">
+  <div class="pf2-compendium-list">
+    {{#if this.results.length}}
+      <div class="pf2-scroll">
+        <table class="pf2-table pf2-compendium-table">
+          <thead>
+            <tr><th>Name</th>{{#if this.hasLevels}}<th>{{this.levelLabel}}</th>{{/if}}{{#if this.hasActions}}<th>Actions</th>{{/if}}{{#if this.hasTraits}}<th>Traits</th>{{/if}}</tr>
+          </thead>
+          <tbody>
+            {{#each this.visible as |row|}}
+              <tr class={{if (eq (this.rowKey row) this.selected) "pf2-compendium-selected"}}>
+                <td>
+                  <button type="button" class="pf2-name-button pf2-name-plain" aria-pressed={{if (eq (this.rowKey row) this.selected) "true" "false"}}
+                          {{on "click" (fn this.select row)}}>{{get row 1}}</button>
+                  {{#if (and this.hasTraits (not-eq (get row 4) "common"))}} <span class="pf2-rank">{{pf2-trait-label (get row 4)}}</span>{{/if}}
+                </td>
+                {{#if this.hasLevels}}<td>{{this.levelText row}}</td>{{/if}}
+                {{#if this.hasActions}}<td>{{pf2-action-icons (get row 3)}}</td>{{/if}}
+                {{#if this.hasTraits}}<td class="pf2-hint">{{pf2-trait-label (get row 5)}}</td>{{/if}}
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+      {{#if (gt this.more 0)}}
+        <button type="button" class="btn btn-secondary" {{on "click" this.showMore}}>Show {{this.more}} more</button>
+      {{/if}}
+    {{else if this.pf2Lookup.rows}}
+      <p>No {{this.noun}} match these filters. Clear a filter to see more {{this.noun}}.</p>
+      {{#if this.renamedCard}}
+        <p>{{this.renamedParts.before}}<button type="button" class="pf2-name-button pf2-name-plain" {{on "click" (fn this.useName this.renamedCard.renamed_to)}}>{{this.renamedParts.name}}</button>{{this.renamedParts.after}}</p>
+      {{/if}}
+    {{else}}
+      <p class="pf2-hint">Loading…</p>
+    {{/if}}
+  </div>
+
+  <div class="pf2-compendium-card" aria-live="polite">
+    {{#if this.selected}}
+      <Pf2Card @cardKey={{this.selected}} @onFollow={{this.follow}} />
+    {{else}}
+      <p class="pf2-hint">Select a name in the list to read its description.</p>
+    {{/if}}
+  </div>
+</div>

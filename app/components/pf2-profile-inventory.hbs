@@ -29,7 +29,7 @@
               {{#each g.weapons as |one|}}
                 <tr>
                   <td>
-                    {{or one.item.label one.item.name}}{{#if one.reservoir}} {{one.reservoir}}{{/if}}
+                    <Pf2Name @item={{one.item}} @plain={{true}} />{{#if one.reservoir}} {{one.reservoir}}{{/if}}
                     {{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}
                   </td>
                   <td>{{one.bulk}}</td><td><Pf2Rank @rank={{one.rank}} /></td>
@@ -51,14 +51,14 @@
             <tbody>
               {{#each g.armor as |one|}}
                 <tr>
-                  <td>{{or one.item.label one.item.name}}{{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}</td>
+                  <td><Pf2Name @item={{one.item}} @plain={{true}} />{{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}</td>
                   <td>{{one.bulk}}</td><td><Pf2Rank @rank={{one.rank}} /></td>
                   <td>{{if one.equipped "Yes" "No"}}</td><td>{{pf2-yes-no one.invested}}</td>
                 </tr>
               {{/each}}
               {{#each g.shields as |one|}}
                 <tr>
-                  <td>{{or one.item.label one.item.name}}{{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}</td>
+                  <td><Pf2Name @item={{one.item}} @plain={{true}} />{{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}</td>
                   <td>{{one.bulk}}</td><td>{{one.hp}}</td>
                   <td>{{if one.equipped "Yes" "No"}}</td><td>{{pf2-yes-no one.invested}}</td>
                 </tr>
@@ -77,11 +77,28 @@
             <thead><tr><th>Name</th><th>Bulk</th><th>Invested</th></tr></thead>
             <tbody>
               {{#each g.worn as |one|}}
-                <tr><td>{{or one.item.label one.item.name}}{{if one.inert " (inert)"}}</td><td>{{one.bulk}}</td><td>{{pf2-yes-no one.invested}}</td></tr>
+                <tr><td><Pf2Name @item={{one.item}} @plain={{true}} />{{if one.inert " (inert)"}}</td><td>{{one.bulk}}</td><td>{{pf2-yes-no one.invested}}</td></tr>
               {{/each}}
             </tbody>
           </table>
         </div>
+      </div>
+    {{/if}}
+
+    {{#if g.companion_worn}}
+      <div>
+        <h3>Worn by {{g.companion_worn.name}}</h3>
+        <div class="pf2-scroll">
+          <table class="pf2-table">
+            <thead><tr><th>Name</th><th>Kind</th><th>Bulk</th><th>Invested by {{g.companion_worn.name}}</th></tr></thead>
+            <tbody>
+              {{#each g.companion_worn.items as |one|}}
+                <tr><td><Pf2Name @item={{one.item}} @plain={{true}} /></td><td>{{one.kind}}</td><td>{{one.bulk}}</td><td>{{pf2-yes-no one.invested}}</td></tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+        <p class="pf2-hint">{{g.name}} owns these items, but {{g.companion_worn.name}} wears them, so they don't count toward {{g.name}}'s Bulk.</p>
       </div>
     {{/if}}
 
@@ -93,7 +110,7 @@
             <thead><tr><th>Item</th><th>Kind</th><th>Quantity</th></tr></thead>
             <tbody>
               {{#each this.carried as |one|}}
-                <tr><td>{{or one.item.label one.item.name}}</td><td>{{one.kind}}</td><td>{{one.quantity}}</td></tr>
+                <tr><td><Pf2Name @item={{one.item}} @plain={{true}} /></td><td>{{one.kind}}</td><td>{{one.quantity}}</td></tr>
               {{/each}}
             </tbody>
           </table>
@@ -110,7 +127,7 @@
               <thead><tr><th>{{or bag.item.label bag.item.name}}</th><th class="pf2-table-end">Load {{bag.load}}</th></tr></thead>
               <tbody>
                 {{#each bag.contents as |one|}}
-                  <tr><td>{{or one.item.label one.item.name}}</td><td class="pf2-table-end">{{one.quantity}}</td></tr>
+                  <tr><td><Pf2Name @item={{one.item}} @plain={{true}} /></td><td class="pf2-table-end">{{one.quantity}}</td></tr>
                 {{else}}
                   <tr><td colspan="2">Empty</td></tr>
                 {{/each}}

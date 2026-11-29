@@ -1,0 +1,10 @@
+{{!-- Emblem of Ea: a named thing on a sheet, a button when it has a card. Anything yielded follows the name. --}}
+{{#if this.linkable}}
+  <button type="button" class="pf2-name-button {{if @plain 'pf2-name-plain' 'pf2-chip'}} {{if @dim 'pf2-chip-dim'}} {{if this.expanded 'pf2-name-open'}}"
+          aria-expanded={{if this.expanded "true" "false"}} aria-controls={{if this.opened this.opened.id}}
+          {{this.capture}} {{on "click" this.toggle}}>{{this.text}}{{yield}}<span class="pf2-name-arrow" aria-hidden="true">{{if this.expanded "▴" "▾"}}</span></button>
+{{else if @plain}}
+  {{this.text}}{{yield}}
+{{else}}
+  <span class="pf2-chip {{if @dim 'pf2-chip-dim'}}">{{this.text}}{{yield}}</span>
+{{/if}}

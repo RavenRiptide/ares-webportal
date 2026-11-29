@@ -31,16 +31,17 @@
     {{#each this.model.combatants as |one|}}
       <tr class={{if (eq one.name this.model.current) "table-info"}}>
         <td>#{{one.id}}</td>
-        <td>{{one.initiative}}</td>
+        <td>{{if one.minion "—" one.initiative}}</td>
         <td>
           {{one.name}}
+          {{#if one.lines.length}}<br><small>{{pf2-join one.lines " · "}}</small>{{/if}}
           {{#if one.shapes.length}}<br><small>{{pf2-join one.shapes "; "}}</small>{{/if}}
         </td>
         <td>
-          {{pf2-join one.conditions ", "}}
+          {{#each one.condition_items as |item index|}}{{if index ", "}}<Pf2Name @item={{item}} @plain={{true}} />{{/each}}
           {{#if one.effects.length}}<br><small>{{pf2-join one.effects ", "}}</small>{{/if}}
         </td>
-        <td>{{one.cover}}{{#if one.concealment}} {{one.concealment}}{{/if}}</td>
+        <td>{{one.cover}}{{#if one.concealment_item}} <Pf2Name @item={{one.concealment_item}} @plain={{true}} />{{/if}}</td>
         <td>{{one.hp}}</td>
         <td>{{one.hero_points}}</td>
         <td><small>{{one.turn}}</small></td>

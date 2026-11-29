@@ -1,0 +1,10 @@
+{{!-- Emblem of Ea: one card of the Pathfinder Compendium as a page of its own. --}}
+{{page-title this.model.name}}
+
+<h1>Pathfinder Compendium</h1>
+
+<p><LinkTo @route="pf2-compendium" @query={{hash kind=this.model.kind}}>Back to the Pathfinder Compendium</LinkTo></p>
+
+<div class="pf2-compendium-single">
+  <Pf2Card @cardKey={{this.model.key}} @standalone={{true}} />
+</div>

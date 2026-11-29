@@ -1,0 +1,10 @@
+{{!-- Emblem of Ea: the cards opened from names, each drawn into its own row. --}}
+{{#each this.pf2Lookup.open as |opened|}}
+  {{#in-element opened.host}}
+    <Pf2Card @cardKey={{opened.key}}
+             @onFollow={{fn this.follow opened}}
+             @onClose={{fn this.close opened}}
+             @onBack={{if opened.trail.length (fn this.back opened)}}
+             @backKey={{this.lastOf opened.trail}} />
+  {{/in-element}}
+{{/each}}

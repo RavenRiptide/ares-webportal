@@ -19,6 +19,9 @@ export default Component.extend({
     // Emblem of Ea: Custom Ares change: the familiar's picture, by its file name; blank clears it (pf2e)
     if (this.get('char.custom.pf2_familiar')) data.pf2_familiar_image = this.get('char.custom.pf2_familiar.image.name') || '';
 
+    // Emblem of Ea: Custom Ares change: the companion's picture, by its file name; blank clears it (pf2e)
+    if (this.get('char.custom.pf2_companion')) data.pf2_companion_image = this.get('char.custom.pf2_companion.image.name') || '';
+
     return data;
   }
 });

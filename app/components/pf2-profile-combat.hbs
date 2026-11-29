@@ -24,13 +24,13 @@
       <div class="pf2-note">{{c.strike_note}}</div>
     {{/if}}
 
-    <div class="pf2-strikes">
+    <div class="pf2-strikes pf2-card-group">
       <h3>Weapons</h3>
       {{#each c.weapons as |strike|}}
-        <div class="pf2-strike">
+        <div class="pf2-strike pf2-card-block">
           <div class="pf2-strike-title">
-            <div class="pf2-strike-name">{{strike.name}}{{#if strike.item.label}} <small>{{strike.item.name}}</small>{{/if}}</div>
-            <Pf2Traits @traits={{strike.traits}} />
+            <div class="pf2-strike-name"><Pf2Name @item={{hash name=strike.item.name kind="item" label=strike.name}} @plain={{true}} />{{#if strike.item.label}} <small>{{strike.item.name}}</small>{{/if}}</div>
+            <Pf2Traits @traits={{strike.traits}} @kind="item" />
           </div>
           <div class="pf2-strike-figure"><div class="pf2-label">Attack</div><div class="pf2-strike-value">{{pf2-signed strike.attack}} <Pf2Rank @rank={{strike.rank}} /></div></div>
           <div class="pf2-strike-figure"><div class="pf2-label">Damage</div><div class="pf2-strike-value">{{strike.damage}}</div></div>
@@ -54,7 +54,7 @@
           <div class="pf2-strike">
             <div class="pf2-strike-title">
               <div class="pf2-strike-name">{{strike.name}}</div>
-              <Pf2Traits @traits={{strike.traits}} />
+              <Pf2Traits @traits={{strike.traits}} @kind="item" />
             </div>
             <div class="pf2-strike-figure"><div class="pf2-label">Attack</div><div class="pf2-strike-value">{{pf2-signed strike.attack}} <Pf2Rank @rank={{strike.rank}} /></div></div>
             <div class="pf2-strike-figure"><div class="pf2-label">Damage</div><div class="pf2-strike-value">{{strike.damage}}{{#if strike.materials.length}} ({{pf2-join strike.materials}}){{/if}}</div></div>

@@ -1,10 +1,11 @@
 {{!-- Emblem of Ea: traits as the game shows them, one cell each in a trait table. @traits are named things ({ name, kind });
-     @size, when given, is a size trait at the end. --}}
+     @size, when given, is a size trait at the end. Each trait links to the Pathfinder Compendium filtered by it, showing
+     @kind (feats unless given). --}}
 {{#if (or @traits.length @size)}}
   <table class="trait-table pf2-traits">
     <tbody>
       <tr>
-        {{#each @traits as |trait|}}<td class="trait-keyword">{{trait.name}}</td>{{/each}}
+        {{#each @traits as |trait|}}<td class="trait-keyword"><LinkTo @route="pf2-compendium" @query={{hash kind=(or @kind "feat") trait=(pf2-lower trait.name) rarity=""}}>{{trait.name}}</LinkTo></td>{{/each}}
         {{#if @size}}<td class="trait-size">{{@size}}</td>{{/if}}
       </tr>
     </tbody>

@@ -1,0 +1,25 @@
+{{!-- Emblem of Ea: the Edit page's Animal Companion tab, for choosing a picture of the character's animal companion. --}}
+<div id="pf2companion" class="tab-pane fade">
+  <div class="form-item">
+    <div class="form-item-label">
+      <b>Companion Picture</b>
+    </div>
+
+    <div class="form-item-entry">
+      <PowerSelect @selected={{this.companion.image}} @allowClear={{true}} @searchField="name" @options={{@char.files}}
+                   @onChange={{this.pictureChanged}} @placeholder="No picture" @ariaLabel="Companion picture" as |file|>
+        {{file.name}}
+      </PowerSelect>
+
+      <div class="pf2-picture-choice">
+        {{#if this.companion.image}}
+          <img src="/game/uploads/{{this.companion.image.path}}" alt={{this.called}} class="pf2-familiar-picture pf2-familiar-picture-preview">
+        {{/if}}
+        <div>
+          <p class="hint">Choose a picture of {{this.called}} from the files in your character's folder. To add one, upload it on the Files tab first.</p>
+          <p class="hint">The picture appears on the Animal Companion tab of your profile once {{this.called}} is approved. Clear the choice to show no picture.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

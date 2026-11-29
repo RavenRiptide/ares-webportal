@@ -21,14 +21,16 @@ export default class Pf2ProfileInventory extends Pf2ProfileTab {
 
   get empty() {
     let data = this.data || {};
-    return [
-      'weapons',
-      'armor',
-      'shields',
-      'worn',
-      'gear',
-      'consumables',
-      'bags',
-    ].every((key) => !(data[key] || []).length);
+    return (
+      [
+        'weapons',
+        'armor',
+        'shields',
+        'worn',
+        'gear',
+        'consumables',
+        'bags',
+      ].every((key) => !(data[key] || []).length) && !data.companion_worn
+    );
   }
 }

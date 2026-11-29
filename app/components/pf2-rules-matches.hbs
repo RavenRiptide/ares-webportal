@@ -1,0 +1,28 @@
+{{!-- Emblem of Ea: the Pathfinder Rules box on Search Wiki - spells, feats, items, actions and conditions whose names match. --}}
+<section class="pf2-rules-matches" aria-labelledby="pf2-rules-matches-title">
+  {{#if this.typed}}
+    {{#if this.total}}
+      <h3 id="pf2-rules-matches-title">Pathfinder Rules ({{this.total}} {{if (eq this.total 1) "match" "matches"}})</h3>
+      {{#each this.groups key="kind" as |group|}}
+        <div class="pf2-rules-group pf2-card-group">
+          <div class="pf2-label">{{group.label}}</div>
+          <div class="pf2-chips">
+            {{#each group.items key="name" as |item|}}<Pf2Name @item={{item}} />{{/each}}
+          </div>
+          {{#if group.more}}
+            <p class="pf2-rules-more"><LinkTo @route="pf2-compendium" @query={{hash kind=group.kind q=this.query trait="" tradition="" rarity="" action="" lmin="" lmax=""}}>See all {{group.total}} {{group.noun}} in the Pathfinder Compendium</LinkTo></p>
+          {{/if}}
+        </div>
+      {{/each}}
+    {{else if this.pf2Lookup.rows}}
+      <h3 id="pf2-rules-matches-title">Pathfinder Rules</h3>
+      <p>No spells, feats, items, actions, or conditions have names that match.</p>
+    {{else}}
+      <h3 id="pf2-rules-matches-title">Pathfinder Rules</h3>
+      <p class="pf2-hint">Loading…</p>
+    {{/if}}
+  {{else}}
+    <h3 id="pf2-rules-matches-title">Pathfinder Rules</h3>
+    <p>Type a title or text to find matching spells, feats, items, actions, and conditions.</p>
+  {{/if}}
+</section>

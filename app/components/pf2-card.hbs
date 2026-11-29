@@ -1,0 +1,66 @@
+{{!-- Emblem of Ea: one rules card. Its text is HTML the game builds from its own tables. --}}
+{{!-- template-lint-disable no-triple-curlies no-invalid-interactive --}}
+<div class="pf2-card" {{on "click" this.clicked}}>
+  {{#if this.card}}
+    {{#if this.renamed}}
+      <p class="pf2-card-message">{{this.renamed.before}}<a href={{this.renamedHref}} {{on "click" this.openRenamed}}>{{this.renamed.name}}</a>{{this.renamed.after}}</p>
+    {{else if this.card.missing}}
+      <p class="pf2-card-message">{{this.card.message}}</p>
+    {{else}}
+      <div class="pf2-card-head">
+        <h4 class="pf2-card-name">{{this.card.name}} {{{this.card.actions}}}</h4>
+        {{#if this.card.label}}<span class="pf2-card-label">{{this.card.label}}</span>{{/if}}
+      </div>
+
+      {{#if (or this.rarity this.card.traits.length)}}
+        <table class="trait-table pf2-card-traits">
+          <tbody>
+            <tr>
+              {{#if this.rarity}}
+                <td class="trait-{{this.rarity}}"><LinkTo @route="pf2-compendium" @query={{hash kind=this.card.kind rarity=this.rarity trait=""}}>{{this.rarity}}</LinkTo></td>
+              {{/if}}
+              {{#each this.card.traits as |trait|}}
+                <td class="trait-keyword"><LinkTo @route="pf2-compendium" @query={{hash kind=this.card.kind trait=(this.traitKey trait) rarity=""}}>{{trait}}</LinkTo></td>
+              {{/each}}
+            </tr>
+          </tbody>
+        </table>
+      {{/if}}
+
+      {{#if this.card.stats.length}}
+        <dl class="pf2-card-stats">
+          {{#each this.card.stats as |stat|}}
+            <div class="pf2-card-stat"><dt>{{get stat 0}}</dt><dd>{{{get stat 1}}}</dd></div>
+          {{/each}}
+        </dl>
+      {{/if}}
+
+      {{#if this.card.body}}
+        <div class="pf2-card-body">{{{this.card.body}}}</div>
+      {{/if}}
+
+      {{#if this.card.after}}
+        <div class="pf2-card-after">
+          {{#if this.heightened}}<h5>Heightened</h5>{{/if}}
+          {{{this.card.after}}}
+        </div>
+      {{/if}}
+    {{/if}}
+  {{else}}
+    <p class="pf2-card-message">Loading…</p>
+  {{/if}}
+
+  {{#if (or @onBack (not @standalone) @onClose)}}
+    <div class="pf2-card-foot">
+      {{#if @onBack}}
+        <button type="button" class="btn btn-secondary btn-sm" {{on "click" @onBack}}>Back to {{this.backName}}</button>
+      {{/if}}
+      {{#if (and this.card.name (not this.card.missing) (not this.card.renamed_to) (not @standalone))}}
+        <LinkTo @route="pf2-compendium-card" @models={{array this.card.kind this.card.name}}>Open in the Pathfinder Compendium</LinkTo>
+      {{/if}}
+      {{#if @onClose}}
+        <button type="button" class="btn btn-secondary btn-sm pf2-card-close" {{on "click" @onClose}}>Close</button>
+      {{/if}}
+    </div>
+  {{/if}}
+</div>

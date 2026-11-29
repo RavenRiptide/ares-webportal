@@ -3,7 +3,9 @@ import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 
 // Emblem of Ea: the Pathfinder 2e section of a character's profile. `char.custom.pf2` says which tabs the character has;
-// without it the section isn't drawn. A tab loads the first time it is opened and stays loaded.
+// without it the section isn't drawn. Like the stock profile sections, it opens on a blank '+' tab that only shows
+// the section title, so the profile stays compact. A tab loads the first time it is opened and stays loaded.
+const INDEX_TAB = { key: 'index', label: '+' };
 const TABS = [
   { key: 'sheet', label: 'Sheet' },
   { key: 'combat', label: 'Combat' },
@@ -11,11 +13,12 @@ const TABS = [
   { key: 'inventory', label: 'Inventory' },
   { key: 'formulas', label: 'Formulas' },
   { key: 'familiar', label: 'Familiar' },
+  { key: 'companion', label: 'Animal Companion' },
 ];
 
 export default class Pf2Profile extends Component {
-  @tracked active = 'sheet';
-  @tracked opened = ['sheet'];
+  @tracked active = 'index';
+  @tracked opened = [];
 
   get flags() {
     return this.args.char?.custom?.pf2;
@@ -23,7 +26,7 @@ export default class Pf2Profile extends Component {
 
   get tabs() {
     let flags = this.flags || {};
-    return TABS.filter((tab) => flags[tab.key]).map((tab) => ({
+    return [INDEX_TAB, ...TABS.filter((tab) => flags[tab.key])].map((tab) => ({
       ...tab,
       active: tab.key === this.active,
       opened: this.opened.includes(tab.key),
@@ -33,6 +36,7 @@ export default class Pf2Profile extends Component {
   @action
   show(key) {
     this.active = key;
-    if (!this.opened.includes(key)) this.opened = [...this.opened, key];
+    // The index pane is drawn on its own in the template, so it never joins the loaded tabs.
+    if (key !== INDEX_TAB.key && !this.opened.includes(key)) this.opened = [...this.opened, key];
   }
 }

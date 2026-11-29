@@ -38,7 +38,7 @@
                       {{else if rank.listed.length}}
                         <div class="pf2-chips">
                           {{#each rank.listed as |spell|}}
-                            <span class="pf2-chip">{{spell.name}}{{#if spell.signature}} <span class="pf2-rank pf2-rank-signature">signature</span>{{/if}}</span>
+                            <Pf2Name @item={{spell}}>{{#if spell.signature}} <span class="pf2-rank pf2-rank-signature">signature</span>{{/if}}</Pf2Name>
                           {{/each}}
                         </div>
                       {{else}}
@@ -82,13 +82,13 @@
           {{#each this.data.innate as |grant|}}
             <tr>
               <th scope="row" class="pf2-table-head">Innate</th>
-              <td>{{if grant.spell grant.spell.name "Not chosen yet"}} <span class="pf2-hint">({{pf2-spell-rank grant.rank}}, {{grant.tradition}})</span></td>
+              <td>{{#if grant.spell}}<Pf2Name @item={{grant.spell}} @plain={{true}} />{{else}}Not chosen yet{{/if}} <span class="pf2-hint">({{pf2-spell-rank grant.rank}}, {{grant.tradition}})</span></td>
             </tr>
           {{/each}}
           {{#each this.data.adapted as |one|}}
             <tr>
               <th scope="row" class="pf2-table-head">Adapted</th>
-              <td>{{one.spell.name}} <span class="pf2-hint">({{pf2-spell-rank one.rank}}, originally {{one.tradition}}{{if one.source (concat ", " one.source)}})</span></td>
+              <td><Pf2Name @item={{one.spell}} @plain={{true}} /> <span class="pf2-hint">({{pf2-spell-rank one.rank}}, originally {{one.tradition}}{{if one.source (concat ", " one.source)}})</span></td>
             </tr>
           {{/each}}
         </tbody>

@@ -312,6 +312,12 @@
   padding: 0.85rem 1rem;
 }
 
+// Text formatted from markdown on the server comes in paragraphs; the last one needs no gap beneath it.
+.pf2-note p:last-child,
+.pf2-table td p:last-child {
+  margin-bottom: 0;
+}
+
 .pf2-list {
   margin: 0;
   padding-left: 1.25rem;
@@ -430,4 +436,95 @@
   width: 10rem;
   height: 10rem;
   min-height: 0;
+}
+// A named thing that opens its rules card: a chip, or a name in running text, drawn as a button.
+.pf2-name-button {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pf2-name-plain {
+  padding: 0;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.pf2-name-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.pf2-name-arrow {
+  display: inline-block; // keeps the arrow out of the name's underline
+  margin-left: 0.35em;
+  font-size: 0.8em;
+}
+
+// The row a card opens in, under the name that opened it.
+.pf2-card-row > td {
+  padding: 0.5rem 0;
+}
+
+// A card fills its row without widening any column, so the table keeps its shape when a card opens.
+.pf2-card-row > td > .pf2-card {
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  overflow-x: auto;
+}
+
+div.pf2-card-row {
+  flex-basis: 100%;
+  margin: 0.5rem 0;
+}
+
+// The Pathfinder Compendium: the list, and the selected card beside it, or under it on a narrow screen.
+.pf2-compendium {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pf2-compendium-card {
+  position: sticky;
+  top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .pf2-compendium {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pf2-compendium-card {
+    position: static;
+  }
+}
+
+.pf2-compendium-number {
+  width: 5em;
+}
+
+.pf2-compendium-single {
+  max-width: 50rem;
+}
+
+// The Pathfinder Rules box on Search Wiki, above the wiki's own results.
+.pf2-rules-matches {
+  margin-bottom: 1.5rem;
+}
+
+.pf2-rules-group {
+  margin-bottom: 0.75rem;
+
+  .pf2-label {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.pf2-rules-more {
+  margin: 0.4rem 0 0;
 }

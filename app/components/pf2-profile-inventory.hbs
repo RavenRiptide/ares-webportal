@@ -59,7 +59,7 @@
               {{#each g.shields as |one|}}
                 <tr>
                   <td><Pf2Name @item={{one.item}} @plain={{true}} />{{#if one.runes}}<div class="pf2-hint">Runes: {{one.runes}}</div>{{/if}}</td>
-                  <td>{{one.bulk}}</td><td>{{one.hp}}</td>
+                  <td>{{one.bulk}}</td><td>{{one.hp}}{{if one.broken " (broken)"}}</td>
                   <td>{{if one.equipped "Yes" "No"}}</td><td>{{pf2-yes-no one.invested}}</td>
                 </tr>
               {{/each}}

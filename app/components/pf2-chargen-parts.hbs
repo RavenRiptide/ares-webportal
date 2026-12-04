@@ -1,0 +1,9 @@
+{{!-- Emblem of Ea: the parts step 4 of the chargen tab is split into, as the game sends them: Feats, and Spells,
+Familiar or Pet, and Animal Companion when the character has them. Shown only when there's more than one. --}}
+{{#if (gt @parts.length 1)}}
+  <nav class="pf2-chargen-parts" aria-label="Step 4 parts">
+    {{#each @parts as |part|}}
+      <button type="button" class="pf2-chargen-part {{if (eq @tab.shownPart part.key) 'pf2-chargen-part-now'}}" aria-pressed={{if (eq @tab.shownPart part.key) "true" "false"}} {{on "click" (fn @tab.showPart part.key)}}>{{part.label}}</button>
+    {{/each}}
+  </nav>
+{{/if}}

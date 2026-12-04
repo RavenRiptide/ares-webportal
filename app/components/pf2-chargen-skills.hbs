@@ -1,0 +1,108 @@
+{{!-- Emblem of Ea: step 3 of the chargen tab, skills and languages, in one box the tab's width. The game sends each
+choice's options, the skills and lores a free pick can go to, and which chosen skills and languages can be removed.
+Each section puts its choices beside a box of what the character has, and each language says whether it's common or
+uncommon. --}}
+<section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-cg-skills">
+  <h2 id="pf2-cg-skills">Skills and Languages</h2>
+
+  <h3>Skills</h3>
+  <div class="pf2-chargen-halves">
+    {{#if (or @controls.choices.length @controls.free.count)}}
+      <div>
+        {{#each @controls.choices as |choice|}}
+          <div class="pf2-chargen-source">
+            <p>{{choice.line}}</p>
+            {{#if choice.selected}}
+              <div class="pf2-chargen-chosen">
+                <span class="pf2-chip">{{choice.selected}}</span>
+                <button type="button" class="pf2-chargen-remove" aria-label="Remove {{choice.selected}}" disabled={{@tab.busy}} {{on "click" (fn @tab.untrain choice.type choice.selected)}}>Remove</button>
+              </div>
+              {{#if choice.note}}<p class="pf2-hint">{{choice.note}}</p>{{/if}}
+            {{else}}
+              <select class="form-select" aria-label={{choice.line}} disabled={{@tab.busy}} {{on "change" (fn @tab.chooseSkill choice.type)}}>
+                <option value="" selected>{{@notes.not_chosen}}</option>
+                {{#each choice.options as |name|}}<option value={{name}}>{{name}}</option>{{/each}}
+              </select>
+            {{/if}}
+          </div>
+        {{/each}}
+
+        {{#if @controls.free.count}}
+          <div class="pf2-chargen-source">
+            <p>{{@controls.free.line}}</p>
+            <input type="search" class="form-control" placeholder={{@notes.skill_search}} aria-label={{@notes.skill_search}} value={{@tab.search}} disabled={{@tab.busy}} {{on "input" @tab.setSearch}}>
+            {{#if @tab.searchResults.length}}
+              <ul class="pf2-chargen-results">
+                {{#each @tab.searchResults as |name|}}
+                  <li><button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.trainFree name)}}>{{name}}</button></li>
+                {{/each}}
+              </ul>
+            {{/if}}
+            {{#each @controls.notes as |note|}}<p class="pf2-hint">{{note}}</p>{{/each}}
+          </div>
+        {{/if}}
+      </div>
+    {{/if}}
+
+    <section class="pf2-chargen-held" aria-labelledby="pf2-cg-your-skills">
+      <h4 id="pf2-cg-your-skills">Your Skills</h4>
+      <table class="pf2-table">
+        <thead><tr><th scope="col">Skill</th><th scope="col">Rank</th><th scope="col" class="pf2-table-head"><span class="visually-hidden">Remove</span></th></tr></thead>
+        <tbody>
+          {{#each @controls.trained as |skill|}}
+            <tr>
+              <td>{{skill.name}}</td>
+              <td>{{skill.rank}}</td>
+              <td class="pf2-table-end">
+                {{#if skill.remove}}
+                  <button type="button" class="pf2-chargen-remove" aria-label="Remove {{skill.name}}" disabled={{@tab.busy}} {{on "click" (fn @tab.untrain skill.remove skill.name)}}>Remove</button>
+                {{/if}}
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <h3>Languages</h3>
+  <div class="pf2-chargen-halves">
+    {{#if @controls.languages.count}}
+      <div>
+        <p>{{@controls.languages.line}}</p>
+        <div class="pf2-chargen-chosen">
+          <select class="form-select" aria-label={{@notes.language_choose}} disabled={{@tab.busy}} {{on "change" @tab.setLanguage}}>
+            <option value="" selected={{not @tab.language}}>{{@notes.language_choose}}</option>
+            {{#each @controls.languages.groups as |group|}}
+              <optgroup label={{group.label}}>
+                {{#each group.options as |name|}}<option value={{name}} selected={{eq name @tab.language}}>{{name}}</option>{{/each}}
+              </optgroup>
+            {{/each}}
+          </select>
+          <button type="button" class="btn btn-secondary" disabled={{or @tab.busy (not @tab.language)}} {{on "click" @tab.learn}}>Learn</button>
+        </div>
+        <p class="pf2-hint">{{@controls.languages.hint}}</p>
+      </div>
+    {{/if}}
+
+    <section class="pf2-chargen-held" aria-labelledby="pf2-cg-your-languages">
+      <h4 id="pf2-cg-your-languages">Your Languages</h4>
+      <table class="pf2-table">
+        <thead><tr><th scope="col">Language</th><th scope="col">Rarity</th><th scope="col" class="pf2-table-head"><span class="visually-hidden">Remove</span></th></tr></thead>
+        <tbody>
+          {{#each @controls.languages.known as |language|}}
+            <tr>
+              <td>{{language.name}}</td>
+              <td>{{language.rarity}}</td>
+              <td class="pf2-table-end">
+                {{#if language.removable}}
+                  <button type="button" class="pf2-chargen-remove" aria-label="Remove {{language.name}}" disabled={{@tab.busy}} {{on "click" (fn @tab.forget language.name)}}>Remove</button>
+                {{/if}}
+              </td>
+            </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</section>

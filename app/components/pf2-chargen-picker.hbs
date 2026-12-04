@@ -1,0 +1,67 @@
+{{!-- Emblem of Ea: the chargen tab's picker for one list (a feat slot's, a long choice's, or a spell pick's), opened
+under the slot, choice, or spell list it fills, with the selected option's card beside the list. @line is the slot's own line, which the picker stands in for. Every word comes from the game in @words, which
+also filters the list, pages it, and says why an option can't be selected yet. Only feats offer the ones that can't be
+selected yet. A spell picker replacing a chosen spell says so and can be cancelled. --}}
+<div class="pf2-chargen-picker-panel" role="group" aria-labelledby="pf2-cg-picker">
+  <div class="pf2-chargen-picker-head">
+    <h4 id="pf2-cg-picker">{{@picker.heading}}</h4>
+    {{#if @picker.replace}}
+      <button type="button" class="btn btn-secondary" {{on "click" @tab.closePicker}}>Cancel</button>
+    {{else if @line}}
+      <p class="pf2-hint">{{@line}}</p>
+    {{/if}}
+  </div>
+  {{#if @picker.replace}}<p class="pf2-hint">{{@picker.replaceLine}}</p>{{/if}}
+  <div class="pf2-chargen-picker">
+    <div>
+      <label class="pf2-label" for="pf2-cg-picker-search">{{if @picker.choice @words.choice_search @words.search}}</label>
+      <input id="pf2-cg-picker-search" type="search" class="form-control" value={{@picker.filter}} {{on "input" @tab.setFilter}}>
+
+      {{#if @picker.error}}
+        <p class="alert alert-danger" role="alert">{{@picker.error}}</p>
+      {{else if @picker.rows.length}}
+        <ul class="pf2-chargen-list" aria-label={{@picker.heading}}>
+          {{#each @picker.rows as |row|}}
+            <li class={{if (eq @tab.selected.name row.name) "pf2-chargen-list-selected"}}>
+              <div class="pf2-chargen-list-name">
+                {{#if row.key}}
+                  <button type="button" class="pf2-chargen-name" aria-pressed={{if (eq @tab.selected.name row.name) "true" "false"}} {{on "click" (fn @tab.showCard row)}}>{{row.name}}</button>
+                {{else}}
+                  <span>{{row.name}}</span>
+                {{/if}}
+                {{#if row.reason}}<p class="pf2-hint">{{row.reason}}</p>{{/if}}
+              </div>
+              {{#if row.available}}
+                <button type="button" class="btn {{if (eq @tab.selected.name row.name) 'btn-primary' 'btn-secondary'}}" aria-label="Select {{row.name}}" disabled={{@tab.busy}} {{on "click" (fn @tab.selectRow row)}}>Select</button>
+              {{/if}}
+            </li>
+          {{/each}}
+        </ul>
+        {{#if @picker.more}}
+          <button type="button" class="btn btn-secondary" {{on "click" @tab.moreOptions}}>{{if @picker.feats "Show More Feats" "Show More"}}</button>
+        {{/if}}
+      {{else if (and @picker.loaded (not @picker.choice))}}
+        <p class="pf2-hint">{{@words.none_match}}</p>
+      {{/if}}
+
+      {{#if @picker.feats}}
+        <div class="pf2-chargen-radio">
+          <input type="checkbox" id="pf2-cg-picker-all" checked={{@picker.all}} {{on "change" @tab.toggleAll}}>
+          <label for="pf2-cg-picker-all">{{@words.show_all}}</label>
+        </div>
+      {{/if}}
+    </div>
+
+    <div>
+      {{#if @tab.selected.key}}
+        <Pf2Card @cardKey={{@tab.selected.key}} />
+      {{else unless @picker.choice}}
+        <p class="pf2-hint">{{@words.card_hint}}</p>
+      {{/if}}
+    </div>
+  </div>
+
+  {{#if @tab.selected.note}}
+    <div class="alert alert-info pf2-chargen-note" role="note">{{@tab.selected.note}}</div>
+  {{/if}}
+</div>

@@ -528,3 +528,434 @@ div.pf2-card-row {
 .pf2-rules-more {
   margin: 0.4rem 0 0;
 }
+
+// The chargen page's Pathfinder 2e tab: its steps, and a box for each part of a step.
+.pf2-chargen {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+}
+
+.pf2-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf2-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+}
+
+.pf2-step-number {
+  font-size: 1.3rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.pf2-chargen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.pf2-chargen-box {
+  padding: 1rem 1.25rem;
+}
+
+.pf2-chargen-box > h3 {
+  margin-top: 0;
+}
+
+.pf2-chargen-wide {
+  grid-column: 1 / -1;
+}
+
+// Choices still open in a box.
+.pf2-open {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0.75rem;
+}
+
+.pf2-open p,
+.pf2-chargen-box p:last-child {
+  margin-bottom: 0;
+}
+
+.pf2-open p + p {
+  margin-top: 0.4rem;
+}
+
+// The choices on an editable chargen step.
+.pf2-chargen-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.pf2-chargen-field .form-select {
+  min-height: 44px;
+}
+
+.pf2-chargen-source {
+  margin-bottom: 1rem;
+}
+
+.pf2-chargen-source > h4 {
+  margin: 0 0 0.3rem;
+  font-size: 1.05rem;
+}
+
+.pf2-chargen-source > p {
+  margin-bottom: 0.4rem;
+}
+
+.pf2-chargen-slots,
+.pf2-chargen-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pf2-chargen-slot {
+  width: auto;
+  min-width: 12rem;
+  min-height: 44px;
+}
+
+.pf2-chargen-chosen .form-select {
+  width: auto;
+  min-width: 14rem;
+  min-height: 44px;
+}
+
+.pf2-chargen-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf2-chargen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.pf2-chargen-actions .btn,
+.pf2-chargen-chosen .btn,
+.pf2-chargen-results .btn {
+  min-height: 44px;
+}
+
+.pf2-chargen-undo .pf2-chargen-actions {
+  justify-content: flex-start;
+  margin-top: 0;
+}
+
+.pf2-chargen-undo .pf2-hint {
+  margin: 0.4rem 0 0;
+}
+
+.pf2-chargen-confirm {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.pf2-chargen-confirm h4 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+
+// Step 4 of the chargen tab: its parts, the feats beside the picker, choices, and the companion's type and stats.
+.pf2-chargen-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.pf2-chargen-part {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+// A chosen feat's or pick's card, opened under its chips.
+.pf2-chargen-card {
+  margin: 0.5rem 0 0;
+}
+
+.pf2-chargen-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .pf2-chargen-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pf2-chargen-box h4 {
+  margin: 0.9rem 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+// Steps 3 and 4 are each one box the tab's width: an h2, then an h3 for each section. A section's first line sits
+// close under its h3.
+.pf2-chargen-step > h2 {
+  margin-top: 0;
+}
+
+.pf2-chargen-step h3 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1.35rem;
+}
+
+.pf2-chargen-step h3 + .pf2-chargen-halves > div > :first-child,
+.pf2-chargen-step h3 + .pf2-chargen-halves > div > :first-child > :first-child {
+  margin-top: 0;
+}
+
+// Step 1's fields, at most three to a row.
+.pf2-chargen-step .pf2-chargen-fields {
+  grid-template-columns: repeat(auto-fill, minmax(max(14rem, calc((100% - 2rem) / 3)), 1fr));
+  margin-bottom: 0;
+}
+
+// Step 2's attribute modifiers, two to a row in their box.
+.pf2-chargen-mods {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0.6rem;
+}
+
+.pf2-chargen-mods .pf2-stat-value {
+  font-size: 2rem;
+}
+
+// A section's choices beside the box of what the character has, or that box alone.
+.pf2-chargen-halves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.pf2-chargen-held {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.pf2-chargen-held > h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.pf2-chargen-held .pf2-table {
+  margin-bottom: 0;
+}
+
+// What the game said about the last choice, in one box the player can close.
+.pf2-chargen-notices {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pf2-chargen-notices p:last-child {
+  margin-bottom: 0;
+}
+
+// Every Remove button on the tab: one small size, in a table row or beside a chip.
+.pf2-chargen-remove {
+  min-height: 1.75rem;
+  padding: 0.1rem 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+// The picker, opened under the slot or choice it fills.
+.pf2-chargen-picker-panel {
+  margin: 0.25rem 0 0;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.pf2-chargen-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.pf2-chargen-picker-head > h4,
+.pf2-chargen-picker-head > p {
+  margin: 0;
+}
+
+.pf2-chargen-picker-head > h4 {
+  font-size: 1.2rem;
+}
+
+.pf2-chip-button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.pf2-chargen-slot-open {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pf2-chargen-choice {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.pf2-chargen-choice legend {
+  float: none;
+  width: auto;
+  margin: 0;
+  padding: 0 0.3rem;
+  font-size: 1rem;
+}
+
+.pf2-chargen-radio {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+}
+
+.pf2-chargen-radio input {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.pf2-chargen-list {
+  margin: 0.5rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf2-chargen-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+}
+
+.pf2-chargen-list li .btn {
+  min-height: 40px;
+}
+
+.pf2-chargen-list-name .pf2-hint {
+  margin: 0.2rem 0 0;
+}
+
+.pf2-chargen-name {
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.pf2-chargen-note {
+  margin: 0.9rem 0 0;
+}
+
+.pf2-chargen-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.4rem;
+}
+
+.pf2-chargen-type {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  text-align: left;
+}
+
+button.pf2-chargen-type {
+  cursor: pointer;
+}
+
+.pf2-chargen-uncommon {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.85em;
+  text-transform: uppercase;
+}
+
+.pf2-chargen-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  margin: 0;
+}
+
+.pf2-chargen-facts dd {
+  margin: 0;
+}
+
+.pf2-chargen-facts dd p:last-child {
+  margin-bottom: 0;
+}
+
+// Step 4's spell lists, familiar, and companion's name: a list with the picker open takes the full width, with the
+// chosen spells under the picker, each rank's line is a button of its own, and a typed detail sits beside its Set button.
+.pf2-chargen-halves-picking {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pf2-chargen-slot-open + .pf2-chargen-slot-open,
+.pf2-chargen-slot-open + .pf2-chargen-picker-panel,
+.pf2-chargen-picker-panel + .pf2-chargen-slot-open {
+  margin-top: 0.5rem;
+}
+
+.pf2-chargen-chosen .pf2-chargen-text {
+  flex: 1 1 14rem;
+  width: auto;
+  min-height: 44px;
+}
+
+.pf2-chargen-source > .form-select {
+  min-height: 44px;
+}

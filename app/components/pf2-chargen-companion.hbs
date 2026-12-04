@@ -1,0 +1,60 @@
+{{!-- Emblem of Ea: step 4 of the chargen tab, its Animal Companion part, in one box the tab's width. Its type is a
+choice the companion feat gives: the game sends the types it offers, and an uncommon type the character can't choose
+yet with the reason. Once a type is chosen, the game sends the companion's stats at the character's level, and once
+the character has a companion, its name to set. --}}
+{{!-- template-lint-disable no-triple-curlies --}}
+<section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-cg-companion">
+  <h2 id="pf2-cg-companion">Animal Companion</h2>
+
+  {{#if (or @companion.rows @companion.stats)}}
+    <h3 id="pf2-cg-companion-type">Companion Type</h3>
+    <div class="pf2-chargen-halves">
+      {{#if @companion.rows}}
+        <div>
+          <p>{{@companion.hint}}</p>
+          <div class="pf2-chargen-types" role="group" aria-labelledby="pf2-cg-companion-type">
+            {{#each @companion.rows as |row|}}
+              {{#if row.available}}
+                <button type="button" class="pf2-chargen-type" disabled={{@tab.busy}} {{on "click" (fn @tab.chooseOption @companion.choice row.name)}}>{{row.name}}</button>
+              {{else}}
+                <span class="pf2-chargen-type pf2-chargen-type-no">{{row.name}}</span>
+              {{/if}}
+            {{/each}}
+          </div>
+          {{#each @companion.rows as |row|}}
+            {{#if row.reason}}
+              <p class="pf2-hint"><span class="pf2-chargen-uncommon">Uncommon</span> {{row.reason}}</p>
+            {{/if}}
+          {{/each}}
+        </div>
+      {{/if}}
+
+      {{#if @companion.stats}}
+        <section class="pf2-chargen-held" aria-labelledby="pf2-cg-companion-stats">
+          <h4 id="pf2-cg-companion-stats">{{@companion.stats.title}}</h4>
+          <p>{{@companion.stats.line}}</p>
+          <dl class="pf2-chargen-facts">
+            {{#each @companion.stats.facts as |fact|}}
+              <dt>{{fact.label}}</dt>
+              <dd>{{#if fact.html}}{{{ansi-format text=fact.html}}}{{else}}{{fact.value}}{{/if}}</dd>
+            {{/each}}
+          </dl>
+        </section>
+      {{/if}}
+    </div>
+  {{/if}}
+
+  {{#if @companion.name}}
+    <h3>Name</h3>
+    <div class="pf2-chargen-halves">
+      <div>
+        <label class="pf2-label" for="pf2-cg-companion-name">{{@companion.name.label}}</label>
+        <div class="pf2-chargen-chosen">
+          <input id="pf2-cg-companion-name" type="text" class="form-control pf2-chargen-text" value={{@companion.name.value}} disabled={{@tab.busy}} {{on "input" (fn @tab.draft "companion-name")}}>
+          <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.nameCompanion @companion.name.value)}}>Set Name</button>
+        </div>
+        <p class="pf2-hint">{{@companion.name.hint}}</p>
+      </div>
+    </div>
+  {{/if}}
+</section>

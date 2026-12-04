@@ -1,0 +1,23 @@
+{{!-- Emblem of Ea: a skill a feat reopened, on step 4 of the chargen tab. The player chooses the new skill and locks
+their skills in again before selecting another feat. The game sends the skills and lores the pick can go to, and
+whether the skills can be locked in. --}}
+<section class="pf2-chargen-box pf2-chargen-wide" aria-labelledby="pf2-cg-featskills">
+  <h3 id="pf2-cg-featskills">Your New Skill</h3>
+  <p>{{@featskills.line}}</p>
+  {{#unless @featskills.ready}}
+    {{#each @featskills.lines as |line|}}<p>{{line}}</p>{{/each}}
+    <input type="search" class="form-control" placeholder={{@featskills.search}} aria-label={{@featskills.search}} value={{@tab.search}} disabled={{@tab.busy}} {{on "input" @tab.setSearch}}>
+    {{#if @tab.searchResults.length}}
+      <ul class="pf2-chargen-results">
+        {{#each @tab.searchResults as |name|}}
+          <li><button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.trainFree name)}}>{{name}}</button></li>
+        {{/each}}
+      </ul>
+    {{/if}}
+    <p class="pf2-hint">{{@featskills.hint}}</p>
+  {{/unless}}
+  <div class="pf2-chargen-actions">
+    <span></span>
+    <button type="button" class="btn btn-primary" disabled={{or @tab.busy (not @featskills.ready)}} {{on "click" @tab.lockFeatSkills}}>Lock In Skills</button>
+  </div>
+</section>

@@ -1,9 +1,10 @@
 import Pf2ProfileTab from '../utils/pf2-profile-tab';
 
 // Emblem of Ea: the Sheet tab of the profile's Pathfinder 2e section - what `sheet` shows outside an encounter.
+// The chargen tab's Done step shows the same layout from its own request (@request).
 export default class Pf2ProfileSheet extends Pf2ProfileTab {
   get request() {
-    return 'pf2ProfileSheet';
+    return this.args.request || 'pf2ProfileSheet';
   }
 
   // "Human (Versatile Human) · Scholar · Rune patron", under the class and level.

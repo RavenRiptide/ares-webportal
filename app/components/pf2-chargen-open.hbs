@@ -1,0 +1,6 @@
+{{!-- Emblem of Ea: choices still open in one box of the chargen tab, each saying the command that makes it. --}}
+{{#if @lines.length}}
+  <div class="pf2-open">
+    {{#each @lines as |line|}}<p>{{line}}</p>{{/each}}
+  </div>
+{{/if}}

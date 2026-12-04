@@ -1,0 +1,64 @@
+{{!-- Emblem of Ea: step 4 of the chargen tab, its Feats part. The game sends each kind of feat with its open slots,
+each choice with what was chosen and, while a pick is open, its options or a list to search, and a skill a feat
+reopened. Long lists come from the game a page at a time, and it says which options can be selected and why not. The
+feats take the tab's whole width: the picker opens under the slot or choice it fills, and a chosen feat or pick opens
+its card under its chips. --}}
+  {{#if @controls.featskills}}
+    <Pf2ChargenFeatskills @featskills={{@controls.featskills}} @tab={{@tab}} />
+  {{/if}}
+
+  <section class="pf2-chargen-box pf2-chargen-step pf2-chargen-feats" aria-labelledby="pf2-cg-feat-slots">
+    <h2 id="pf2-cg-feat-slots">Feats</h2>
+    {{#each @controls.slots as |kind|}}
+      <h3>{{kind.label}}</h3>
+      {{#if kind.feats.length}}
+        <Pf2ChargenCards @items={{kind.feats}} @place={{kind.element}} @tab={{@tab}} />
+      {{/if}}
+      {{#if kind.open}}
+        {{#if @controls.featskills}}
+          <p class="pf2-hint">{{@controls.words.featskills_first}}</p>
+        {{else if (eq @tab.picker.element kind.element)}}
+          <Pf2ChargenPicker @picker={{@tab.picker}} @line={{kind.line}} @words={{@controls.words}} @tab={{@tab}} />
+        {{else}}
+          <button type="button" class="pf2-chargen-slot-open" disabled={{@tab.busy}} {{on "click" (fn @tab.openPicker kind.element kind.heading)}}>
+            <span>{{kind.line}}</span><span aria-hidden="true">›</span>
+          </button>
+        {{/if}}
+      {{/if}}
+    {{/each}}
+
+    {{#if @controls.choices.length}}
+      <h3>Choices</h3>
+      {{#each @controls.choices as |choice|}}
+        <fieldset class="pf2-chargen-choice">
+          <legend>{{choice.name}}</legend>
+          {{#if choice.made}}
+            <p>{{choice.made}}</p>
+            <Pf2ChargenCards @items={{choice.picks}} @place={{choice.element}} @tab={{@tab}} />
+          {{/if}}
+          {{#if choice.left}}
+            <p>{{choice.line}}</p>
+            {{#if choice.left_line}}<p class="pf2-hint">{{choice.left_line}}</p>{{/if}}
+            {{#if choice.rows}}
+              {{#each choice.rows as |row|}}
+                <div class="pf2-chargen-radio">
+                  <input type="radio" id="pf2-cg-{{choice.name}}-{{row.name}}" name="pf2-cg-{{choice.name}}" disabled={{or @tab.busy (not row.available)}} {{on "change" (fn @tab.chooseOption choice.name row.name)}}>
+                  <label for="pf2-cg-{{choice.name}}-{{row.name}}">{{row.name}}</label>
+                </div>
+                {{#if row.reason}}<p class="pf2-hint">{{row.reason}}</p>{{/if}}
+              {{/each}}
+            {{else if (eq @tab.picker.element choice.element)}}
+              <Pf2ChargenPicker @picker={{@tab.picker}} @words={{@controls.words}} @tab={{@tab}} />
+            {{else}}
+              <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.openPicker choice.element choice.name)}}>Show Options</button>
+            {{/if}}
+          {{/if}}
+        </fieldset>
+      {{/each}}
+    {{/if}}
+
+    {{#if @controls.words.companion_go}}
+      <p class="pf2-hint">{{@controls.words.companion_go}}</p>
+      <button type="button" class="btn btn-secondary" {{on "click" (fn @tab.showPart "companion")}}>Animal Companion</button>
+    {{/if}}
+  </section>

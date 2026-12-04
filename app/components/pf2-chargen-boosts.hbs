@@ -1,0 +1,39 @@
+{{!-- Emblem of Ea: step 2 of the chargen tab, in one box the tab's width: the attribute boosts from each source beside
+a box of the modifiers they give. A boost already chosen shows as text; Undo takes one back. --}}
+<section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-cg-boosts">
+  <h2 id="pf2-cg-boosts">Attributes</h2>
+
+  <h3>Attribute Boosts</h3>
+  <div class="pf2-chargen-halves">
+    <div>
+      {{#each @controls.boosts as |source|}}
+        <div class="pf2-chargen-source">
+          <h4>{{source.label}}</h4>
+          {{#each source.lines as |line|}}<p>{{line}}</p>{{/each}}
+          <div class="pf2-chargen-slots">
+            {{#each source.slots as |slot|}}
+              {{#if slot.open}}
+                <select class="form-select pf2-chargen-slot" aria-label="{{source.label}}: {{@notes.boost_choose}}" disabled={{@tab.busy}} {{on "change" (fn @tab.setBoost source.source)}}>
+                  <option value="" selected>{{@notes.boost_choose}}</option>
+                  {{#each slot.options as |name|}}<option value={{name}}>{{name}}</option>{{/each}}
+                </select>
+              {{else}}
+                <span class="pf2-chip">{{slot.value}}</span>
+              {{/if}}
+            {{/each}}
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+    <section class="pf2-chargen-held" aria-labelledby="pf2-cg-mods">
+      <h4 id="pf2-cg-mods">Your Attribute Modifiers</h4>
+      <div class="pf2-stats pf2-chargen-mods">
+        {{#each @attributes.modifiers as |attribute|}}
+          <div class="pf2-stat"><div class="pf2-label">{{attribute.name}}</div><div class="pf2-stat-value">{{pf2-signed attribute.modifier}}</div></div>
+        {{/each}}
+      </div>
+      {{#each @controls.notes as |note|}}<p class="pf2-hint">{{note}}</p>{{/each}}
+    </section>
+  </div>
+</section>

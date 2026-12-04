@@ -1,0 +1,26 @@
+{{!-- Emblem of Ea: step 1 of the chargen tab, the basic information to choose, in one box the tab's width. The game
+sends each field's options under its heading (Ancestry, Background, Class, Faith), and a field appears once what it
+depends on is chosen, as the line under the heading says. A field that waits on another one shows disabled, with the
+game's line saying which. --}}
+<section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-cg-info">
+  <h2 id="pf2-cg-info">Basic Information</h2>
+  <p class="pf2-hint">{{@controls.intro}}</p>
+  {{#each @controls.sections as |section|}}
+    <h3>{{section.label}}</h3>
+    <div class="pf2-chargen-fields">
+      {{#each section.fields as |field|}}
+        <div class="pf2-chargen-field">
+          <label for="pf2-cg-{{field.element}}" class="pf2-label">{{field.label}}</label>
+          <select id="pf2-cg-{{field.element}}" class="form-select" aria-describedby={{if field.waiting (concat "pf2-cg-" field.element "-waiting")}} disabled={{or @tab.busy field.waiting}} {{on "change" (fn @tab.setField field.element)}}>
+            {{#unless field.value}}<option value="" selected>{{@notes.not_chosen}}</option>{{/unless}}
+            {{#each field.options as |name|}}
+              <option value={{name}} selected={{eq name field.value}}>{{name}}</option>
+            {{/each}}
+          </select>
+          {{#if field.waiting}}<p id="pf2-cg-{{field.element}}-waiting" class="pf2-hint">{{field.waiting}}</p>{{/if}}
+        </div>
+      {{/each}}
+    </div>
+  {{/each}}
+  {{#each @controls.notes as |note|}}<p class="pf2-hint">{{note}}</p>{{/each}}
+</section>

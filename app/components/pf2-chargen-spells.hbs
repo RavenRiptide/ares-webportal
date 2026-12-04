@@ -1,0 +1,40 @@
+{{!-- Emblem of Ea: step 4 of the chargen tab, its Spells part. The game sends each spell list the character chooses
+for (a repertoire, a spellbook, or a witch's familiar's spells) with its ranks and counts, the innate spells still to
+choose, a Staff Nexus makeshift staff, and a divine font's options. Each list puts its picker beside the box of what's
+chosen. --}}
+<section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-cg-spell-lists">
+  <h2 id="pf2-cg-spell-lists">Spells</h2>
+
+  {{#each @spells.lists as |list|}}
+    <h3>{{list.heading}}</h3>
+    <p>{{list.line}}</p>
+    <Pf2ChargenSpellList @group={{list}} @key={{list.list}} @words={{@spells.words}} @tab={{@tab}} />
+  {{/each}}
+
+  {{#if @spells.innate}}
+    <h3>{{@spells.innate.heading}}</h3>
+    <Pf2ChargenSpellList @group={{@spells.innate}} @key="innate" @words={{@spells.words}} @tab={{@tab}} />
+  {{/if}}
+
+  {{#if @spells.makeshift}}
+    <h3>{{@spells.makeshift.heading}}</h3>
+    <p>{{@spells.makeshift.line}}</p>
+    {{#if @spells.makeshift.wait}}<p class="pf2-hint">{{@spells.makeshift.wait}}</p>{{/if}}
+    <Pf2ChargenSpellList @group={{@spells.makeshift}} @key="makeshift" @words={{@spells.words}} @tab={{@tab}} />
+  {{/if}}
+
+  {{#if @spells.font}}
+    <h3>{{@spells.font.heading}}</h3>
+    {{#if @spells.font.chosen}}
+      <p>{{@spells.font.chosen}}</p>
+    {{else}}
+      <p>{{@spells.font.line}}</p>
+      {{#each @spells.font.options as |font|}}
+        <div class="pf2-chargen-radio">
+          <input type="radio" id="pf2-cg-font-{{font.value}}" name="pf2-cg-font" disabled={{@tab.busy}} {{on "change" (fn @tab.chooseFont font.value)}}>
+          <label for="pf2-cg-font-{{font.value}}">{{font.label}}</label>
+        </div>
+      {{/each}}
+    {{/if}}
+  {{/if}}
+</section>

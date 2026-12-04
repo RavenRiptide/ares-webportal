@@ -1,0 +1,20 @@
+{{!-- Emblem of Ea: feats or picks already chosen on step 4 of the chargen tab, as chips. Selecting one that has a
+card opens the card under the chips, and selecting it again closes it. Each item is { name, key }, where key names
+the card, or is empty for a pick that has none. @place keeps one feat shown in two places, as a class feat and as a
+choice's pick, opening only where it was selected. --}}
+<div class="pf2-chips">
+  {{#each @items as |item|}}
+    {{#if item.key}}
+      <button type="button" class="pf2-chip pf2-chip-button" aria-expanded={{if (eq @tab.expanded (concat @place ":" item.key)) "true" "false"}} {{on "click" (fn @tab.toggleCard (concat @place ":" item.key))}}>{{item.name}}</button>
+    {{else}}
+      <span class="pf2-chip">{{item.name}}</span>
+    {{/if}}
+  {{/each}}
+</div>
+{{#each @items as |item|}}
+  {{#if (and item.key (eq @tab.expanded (concat @place ":" item.key)))}}
+    <div class="pf2-chargen-card">
+      <Pf2Card @cardKey={{item.key}} />
+    </div>
+  {{/if}}
+{{/each}}

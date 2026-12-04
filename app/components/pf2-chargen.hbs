@@ -1,0 +1,237 @@
+{{!-- Emblem of Ea: the Pathfinder 2e tab of the chargen page. Everything shown comes from the game, which also decides
+every choice made here. --}}
+{{#if this.error}}
+  <div class="alert alert-danger">{{this.error}}</div>
+{{else if this.data}}
+  {{#let this.data as |s|}}
+    <div class="pf2-chargen">
+      <div class="pf2-banner">
+        <div class="pf2-banner-text">
+          <div class="pf2-banner-title">Pathfinder 2e Character Sheet</div>
+          <div class="pf2-banner-sub">{{s.notes.intro}}</div>
+        </div>
+      </div>
+
+      {{#if s.staff}}
+        <div class="alert alert-warning">{{s.notes.staff}}</div>
+      {{/if}}
+      {{#if s.notes.locked}}
+        <div class="alert alert-warning">{{s.notes.locked}}</div>
+      {{/if}}
+
+      <ol class="pf2-steps" aria-label="Sheet steps">
+        {{#each this.steps as |step|}}
+          <li>
+            {{#if (eq step.state "later")}}
+              <span class="pf2-step pf2-step-later"><span class="pf2-step-number">{{step.number}}</span> {{step.title}}</span>
+            {{else}}
+              <button type="button" class="pf2-step pf2-step-{{step.state}} {{if step.viewing 'pf2-step-viewing'}}" aria-current={{if (eq step.state "now") "step"}} aria-pressed={{if step.viewing "true" "false"}} {{on "click" (fn this.view step.key)}}>
+                <span class="pf2-step-number">{{step.number}}</span> {{step.title}}
+              </button>
+            {{/if}}
+          </li>
+        {{/each}}
+      </ol>
+
+      {{#if s.undo}}
+        <div class="pf2-chargen-undo">
+          <div class="pf2-chargen-actions">
+            <button type="button" class="btn btn-secondary" disabled={{or this.busy (not s.undo.can_undo)}} {{on "click" this.undo}}>Undo</button>
+            <button type="button" class="btn btn-secondary" disabled={{or this.busy (not s.undo.can_redo)}} {{on "click" this.redo}}>Redo</button>
+          </div>
+          <p class="pf2-hint">{{s.undo.note}}</p>
+        </div>
+      {{/if}}
+
+      {{#if this.refused}}
+        <div class="alert alert-danger" role="alert">{{this.refused}}</div>
+      {{/if}}
+      {{#if this.notices.length}}
+        <div class="alert alert-info pf2-chargen-notices" role="status">
+          <div>{{#each this.notices as |notice|}}<p>{{notice}}</p>{{/each}}</div>
+          <button type="button" class="btn-close btn-close-white" aria-label="Close" {{on "click" this.closeNotices}}></button>
+        </div>
+      {{/if}}
+
+      {{#if (and (eq this.viewing "info") this.editing)}}
+        <Pf2ChargenInfo @controls={{this.controls}} @notes={{s.notes}} @tab={{this}} />
+      {{else if (eq this.viewing "info")}}
+        <div class="pf2-chargen-grid">
+          <section class="pf2-chargen-box pf2-chargen-wide" aria-labelledby="pf2-cg-info">
+            <h3 id="pf2-cg-info">Basic Information</h3>
+            <div class="pf2-flow">
+              {{#each s.info as |field|}}
+                <div class="pf2-flow-item"><div class="pf2-label">{{field.label}}</div><div>{{or field.value s.notes.not_chosen}}</div></div>
+              {{/each}}
+            </div>
+          </section>
+        </div>
+      {{/if}}
+
+      {{#if (and (eq this.viewing "attributes") this.editing)}}
+        <Pf2ChargenBoosts @controls={{this.controls}} @attributes={{s.attributes}} @notes={{s.notes}} @tab={{this}} />
+      {{else if (eq this.viewing "attributes")}}
+        <div class="pf2-chargen-grid">
+          <section class="pf2-chargen-box" aria-labelledby="pf2-cg-boosts">
+            <h3 id="pf2-cg-boosts">Attribute Boosts</h3>
+            <table class="pf2-table">
+              <tbody>
+                {{#each s.attributes.boosts as |row|}}
+                  <tr>
+                    <th scope="row" class="pf2-table-head">{{row.source}}</th>
+                    <td><div class="pf2-chips">{{#each row.picked as |name|}}<span class="pf2-chip">{{name}}</span>{{/each}}</div></td>
+                  </tr>
+                {{/each}}
+              </tbody>
+            </table>
+            <Pf2ChargenOpen @lines={{this.open.boosts}} />
+          </section>
+
+          <section class="pf2-chargen-box" aria-labelledby="pf2-cg-mods">
+            <h3 id="pf2-cg-mods">Attribute Modifiers</h3>
+            <div class="pf2-stats pf2-stats-row">
+              {{#each s.attributes.modifiers as |attribute|}}
+                <div class="pf2-stat"><div class="pf2-label">{{attribute.name}}</div><div class="pf2-stat-value">{{pf2-signed attribute.modifier}}</div></div>
+              {{/each}}
+            </div>
+            <Pf2ChargenOpen @lines={{this.open.modifiers}} />
+          </section>
+        </div>
+      {{/if}}
+
+      {{#if (and (eq this.viewing "skills") this.editing)}}
+        <Pf2ChargenSkills @controls={{this.controls}} @notes={{s.notes}} @tab={{this}} />
+      {{else if (eq this.viewing "skills")}}
+        <div class="pf2-chargen-grid">
+          <section class="pf2-chargen-box" aria-labelledby="pf2-cg-skills">
+            <h3 id="pf2-cg-skills">Skills</h3>
+            {{#if s.skills.skills.length}}
+              <div class="pf2-label">You're trained in</div>
+              <Pf2Items @items={{s.skills.skills}} />
+            {{else}}
+              <p>{{s.notes.no_skills}}</p>
+            {{/if}}
+            <Pf2ChargenOpen @lines={{this.open.skills}} />
+          </section>
+
+          <section class="pf2-chargen-box" aria-labelledby="pf2-cg-languages">
+            <h3 id="pf2-cg-languages">Languages</h3>
+            <div class="pf2-label">Your Languages</div>
+            <Pf2Items @items={{s.skills.languages}} />
+            <Pf2ChargenOpen @lines={{this.open.languages}} />
+          </section>
+        </div>
+      {{/if}}
+
+      {{#if (and (eq this.viewing "feats") this.editing)}}
+        <Pf2ChargenParts @parts={{this.controls.parts}} @tab={{this}} />
+        {{#if (eq this.shownPart "spells")}}
+          <Pf2ChargenSpells @spells={{this.controls.spells}} @tab={{this}} />
+        {{else if (eq this.shownPart "familiar")}}
+          <Pf2ChargenFamiliar @familiar={{this.controls.familiar}} @notChosen={{s.notes.not_chosen}} @tab={{this}} />
+        {{else if (eq this.shownPart "companion")}}
+          <Pf2ChargenCompanion @companion={{this.controls.companion}} @tab={{this}} />
+        {{else}}
+          <Pf2ChargenFeats @controls={{this.controls}} @open={{this.open}} @tab={{this}} />
+        {{/if}}
+      {{/if}}
+
+      {{#if (or (eq this.viewing "feats") (eq this.viewing "done"))}}
+        {{#if (eq this.viewing "done")}}
+          <div class="alert alert-success" role="status">{{s.notes.done}}</div>
+        {{/if}}
+
+        <div class="pf2-chargen-grid">
+          {{#if (and (eq this.viewing "feats") (not this.editing))}}
+            <section class="pf2-chargen-box" aria-labelledby="pf2-cg-feats">
+              <h3 id="pf2-cg-feats">Feats</h3>
+              {{#if s.feats.feats.length}}
+                <table class="pf2-table">
+                  <tbody>
+                    {{#each s.feats.feats as |group|}}
+                      <tr><th scope="row" class="pf2-table-head">{{group.type}}</th><td><Pf2Items @items={{group.items}} /></td></tr>
+                    {{/each}}
+                  </tbody>
+                </table>
+              {{else}}
+                <p>{{s.notes.no_feats}}</p>
+              {{/if}}
+              <Pf2ChargenOpen @lines={{this.open.feats}} />
+            </section>
+
+            {{#if (or s.feats.choices.length this.open.choices.length)}}
+              <section class="pf2-chargen-box" aria-labelledby="pf2-cg-choices">
+                <h3 id="pf2-cg-choices">Choices</h3>
+                {{#if s.feats.choices.length}}
+                  <table class="pf2-table">
+                    <tbody>
+                      {{#each s.feats.choices as |row|}}
+                        <tr>
+                          <th scope="row" class="pf2-table-head">{{row.choice}}</th>
+                          <td><div class="pf2-chips">{{#each row.picked as |name|}}<span class="pf2-chip">{{name}}</span>{{/each}}</div></td>
+                        </tr>
+                      {{/each}}
+                    </tbody>
+                  </table>
+                {{/if}}
+                <Pf2ChargenOpen @lines={{this.open.choices}} />
+              </section>
+            {{/if}}
+          {{/if}}
+
+          {{#if (and (eq this.viewing "feats") (not this.editing))}}
+            {{#if (or s.feats.magic.lists.length s.feats.magic.divine_font this.open.magic.length)}}
+              <section class="pf2-chargen-box" aria-labelledby="pf2-cg-spells">
+                <h3 id="pf2-cg-spells">Spells</h3>
+                {{#each s.feats.magic.lists as |list|}}
+                  <h4>{{list.name}}</h4>
+                  <table class="pf2-table">
+                    <tbody>
+                      {{#each list.ranks as |rank|}}
+                        <tr><th scope="row" class="pf2-table-head">{{rank.rank}}</th><td><Pf2Items @items={{rank.spells}} /></td></tr>
+                      {{/each}}
+                    </tbody>
+                  </table>
+                {{/each}}
+                {{#if s.feats.magic.divine_font}}
+                  <h4>Divine Font</h4>
+                  <p>{{s.feats.magic.divine_font}}</p>
+                {{/if}}
+                <Pf2ChargenOpen @lines={{this.open.magic}} />
+              </section>
+            {{/if}}
+          {{/if}}
+
+          {{#each this.pets as |pet|}}
+            <section class="pf2-chargen-box" aria-label={{pet.title}}>
+              <h3>{{pet.title}}</h3>
+              {{#if pet.rows.length}}
+                <div class="pf2-flow">
+                  {{#each pet.rows as |row|}}
+                    <div class="pf2-flow-item"><div class="pf2-label">{{row.label}}</div><div>{{row.value}}</div></div>
+                  {{/each}}
+                </div>
+              {{/if}}
+              {{#each pet.lines as |line|}}<p class="pf2-hint">{{line}}</p>{{/each}}
+              {{#if (eq this.viewing "feats")}}<Pf2ChargenOpen @lines={{pet.open}} />{{/if}}
+            </section>
+          {{/each}}
+        </div>
+
+        {{#if (eq this.viewing "done")}}
+          <Pf2ProfileSheet @char={{@char}} @request="pf2ChargenSheet" />
+        {{/if}}
+      {{/if}}
+
+      {{#if this.editing}}
+        <Pf2ChargenNext @next={{this.controls.next}} @back={{this.controls.back}} @left={{or this.controls.left s.left}} @leftNote={{s.notes.feats_left}} @tab={{this}} />
+      {{else if (and this.atCurrent (not (eq s.step "done")))}}
+        <section class="pf2-chargen-box" aria-labelledby="pf2-cg-left">
+          <h3 id="pf2-cg-left">What's Left in This Step</h3>
+          {{#each s.left as |line|}}<p>{{line}}</p>{{/each}}
+          {{#if s.notes.feats_left}}<p>{{s.notes.feats_left}}</p>{{/if}}
+        </section>
+      {{/if}}
+    </div>
+  {{/let}}
+{{/if}}

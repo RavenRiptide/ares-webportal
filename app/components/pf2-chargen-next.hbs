@@ -1,0 +1,35 @@
+{{!-- Emblem of Ea: the end of an editable chargen step: what's left in it, Back with its confirmation, and Next. The
+game says whether the step can be finished. Step 4 has no Next: its sheet is finished once nothing is left, so it shows
+@left and @leftNote instead. --}}
+<section class="pf2-chargen-box" aria-labelledby="pf2-cg-left">
+  <h3 id="pf2-cg-left">What's Left in This Step</h3>
+  {{#if @next}}
+    {{#each @next.lines as |line|}}<p>{{line}}</p>{{/each}}
+    <p class="pf2-hint">{{@next.warning}}</p>
+  {{else}}
+    {{#each @left as |line|}}<p>{{line}}</p>{{/each}}
+    {{#if @leftNote}}<p>{{@leftNote}}</p>{{/if}}
+  {{/if}}
+
+  {{#if @tab.confirmingBack}}
+    <div class="pf2-chargen-confirm" role="alertdialog" aria-labelledby="pf2-cg-back-q" aria-describedby="pf2-cg-back-why">
+      <h4 id="pf2-cg-back-q">{{@back.question}}</h4>
+      <p id="pf2-cg-back-why">{{@back.warning}}</p>
+      <div class="pf2-chargen-actions">
+        <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" @tab.stay}}>Stay Here</button>
+        <button type="button" class="btn btn-primary" disabled={{@tab.busy}} {{on "click" @tab.goBack}}>Go Back</button>
+      </div>
+    </div>
+  {{else}}
+    <div class="pf2-chargen-actions">
+      {{#if @back}}
+        <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" @tab.askBack}}>Back to {{@back.title}}</button>
+      {{else}}
+        <span></span>
+      {{/if}}
+      {{#if @next}}
+        <button type="button" class="btn btn-primary" disabled={{or @tab.busy (not @next.ready)}} {{on "click" @tab.next}}>Next: {{@next.title}}</button>
+      {{/if}}
+    </div>
+  {{/if}}
+</section>

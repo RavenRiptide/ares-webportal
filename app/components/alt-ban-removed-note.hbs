@@ -1,0 +1,13 @@
+{{!-- Emblem of Ea: what the Banned page says after staff remove a site. Removing a site doesn't lift the player's ban,
+     which only Lift Ban on Alt Lookup does. --}}
+{{#if @note}}
+  <div class="alert alert-info" role="status">
+    {{#if @note.general}}
+      <p>If this site belonged to a banned player, their ban still stands: their email can't register characters, and the ban's other sites stay blocked. To lift it, find the player by email or character name on <LinkTo @route="alt-lookup">Alt Lookup</LinkTo> and select Lift Ban.</p>
+    {{else}}
+      {{#each @note.bans as |ban|}}
+        <p>{{ban.site}} was part of {{ban.by}}'s ban on {{ban.email}} ({{ban.date}}). That ban still stands: the email can't register characters{{#if ban.other_sites}}, and {{ban.other_sites}} {{if ban.other_sites_many "stay" "stays"}} blocked{{/if}}. To lift it, find {{ban.email}} on <LinkTo @route="alt-lookup" @query={{hash search=ban.email}}>Alt Lookup</LinkTo> and select Lift Ban.</p>
+      {{/each}}
+    {{/if}}
+  </div>
+{{/if}}

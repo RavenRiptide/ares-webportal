@@ -3,3 +3,8 @@
 <div role="tabpanel" class="tab-pane" id="pf2e">
   <Pf2Chargen @char={{@char}} />
 </div>
+{{!-- Emblem of Ea: the Alt Registration tab's pane. It registers with its own Register button, so onUpdate sends
+     nothing for it either. --}}
+<div role="tabpanel" class="tab-pane" id="alt-registration">
+  <AltRegistration @char={{@char}} @place="chargen" @blurb={{@char.custom.registration_blurb}} />
+</div>

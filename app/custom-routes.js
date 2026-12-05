@@ -12,4 +12,5 @@ router.route('pf2-creature', { path: '/pf2/creature/:ref' });
 router.route('pf2-creature-edit', { path: '/pf2/creature/:ref/edit' });
 router.route('pf2-compendium', { path: '/pf2/compendium' });
 router.route('pf2-compendium-card', { path: '/pf2/compendium/:kind/:name' });
+router.route('alt-lookup', { path: '/alts' });
 }

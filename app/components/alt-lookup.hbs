@@ -1,0 +1,87 @@
+{{!-- Emblem of Ea: Alt Lookup. --}}
+<div class="alt-registration">
+  <p>Look up a player's registration by email or by any of their characters' names. Searching by name also finds banned players who had a character with that name when staff banned them.</p>
+
+  <section class="alt-registration-box">
+    <form class="alt-registration-row" {{on "submit" this.search}}>
+      <div>
+        <label class="alt-registration-label" for="alt-lookup-target">Email or character name</label>
+        <input id="alt-lookup-target" type="text" class="form-control" value={{this.target}} {{on "input" this.update}}>
+      </div>
+      <button class="btn btn-primary" type="submit" disabled={{this.busy}}>Look Up</button>
+    </form>
+    <p class="alt-registration-hint">For more information about managing alts, see <LinkTo @route="help-topic" @model="manage_alts">Managing Alts</LinkTo>.</p>
+  </section>
+
+  {{#if this.error}}
+    <div class="alert alert-danger" role="status">{{this.error}}</div>
+  {{/if}}
+
+  {{#each this.results as |player|}}
+    <section class="alt-registration-box">
+      <h2>Alts for {{player.email}}</h2>
+
+      {{#if player.lifted}}
+        <div class="alert alert-success" role="status">
+          <p>{{player.lifted.message}}</p>
+          <p>{{player.lifted.passwords}}</p>
+        </div>
+      {{/if}}
+
+      {{#if player.currentBan}}
+        <div class="alert alert-danger">{{player.currentBan.by}} banned this player on {{player.currentBan.date}}, for this reason: {{player.currentBan.reason}}{{#if player.currentBan.job}} For the IP addresses and the full record, see <LinkTo @route="job" @model={{player.currentBan.job}}>trouble job #{{player.currentBan.job}}</LinkTo>.{{/if}}</div>
+      {{else if player.unrecorded_ban}}
+        <div class="alert alert-danger">Staff banned this player for this reason: {{player.unrecorded_ban}}</div>
+      {{/if}}
+
+      <dl class="alt-registration-facts">
+        <dt>Code word</dt><dd>{{player.codeword}}</dd>
+        <dt>{{if player.banned "Characters now" "Characters"}}</dt>
+        <dd>
+          {{#if player.characters.length}}
+            {{#each player.characters as |alt|}}{{alt.before}}<LinkTo @route="char" @model={{alt.name}}>{{alt.name}}</LinkTo>{{/each}}
+          {{else}}
+            This player has no registered characters.
+          {{/if}}
+        </dd>
+        {{#if player.currentBan}}
+          <dt>When banned</dt>
+          <dd>{{#each player.currentBan.characters as |alt|}}{{alt.before}}{{#if alt.exists}}<LinkTo @route="char" @model={{alt.name}}>{{alt.name}}</LinkTo>{{else}}{{alt.name}}{{/if}}{{/each}}</dd>
+        {{else if player.unrecorded_ban}}
+          <dt>When banned</dt>
+          <dd>Staff banned this player before the game kept a record of a banned player's characters, so there is no list or trouble job for this ban.</dd>
+        {{/if}}
+      </dl>
+
+      {{#if player.currentBan.hint}}
+        <p class="alt-registration-hint">{{player.currentBan.hint}}</p>
+      {{else if (not player.banned)}}
+        <p class="alt-registration-hint">To move or unregister one of these characters, open that character's Alt Registration tab.</p>
+      {{/if}}
+
+      {{#if (and this.canUnban player.banned)}}
+        {{#if player.confirming}}
+          <div class="alert alert-warning">
+            <p>Lift the ban on {{player.email}}? This unblocks the ban's remaining sites and lets anyone register with this email again.</p>
+            <div class="alt-registration-actions">
+              <button class="btn btn-warning" type="button" disabled={{this.busy}} {{on "click" (fn this.lift player.email)}}>Lift Ban</button>
+              <button class="btn btn-secondary" type="button" {{on "click" this.cancelLift}}>Cancel</button>
+            </div>
+          </div>
+        {{else}}
+          <div class="alt-registration-actions">
+            <button class="btn btn-warning" type="button" {{on "click" (fn this.confirmLift player.email)}}>Lift Ban</button>
+          </div>
+        {{/if}}
+      {{/if}}
+
+      {{#each player.pastBans as |ban|}}
+        <div class="alt-registration-past-ban">
+          <p>{{ban.by}} banned this player on {{ban.date}}, for this reason: {{ban.reason}}{{#if ban.job}} For the IP addresses and the full record, see <LinkTo @route="job" @model={{ban.job}}>trouble job #{{ban.job}}</LinkTo>.{{/if}}{{#if ban.lifted_by}} {{ban.lifted_by}} lifted the ban on {{ban.lifted_date}}.{{/if}}</p>
+          <p>Characters when banned: {{#each ban.characters as |alt|}}{{alt.before}}{{#if alt.exists}}<LinkTo @route="char" @model={{alt.name}}>{{alt.name}}</LinkTo>{{else}}{{alt.name}}{{/if}}{{/each}}.</p>
+          {{#if ban.hint}}<p class="alt-registration-hint">{{ban.hint}}</p>{{/if}}
+        </div>
+      {{/each}}
+    </section>
+  {{/each}}
+</div>

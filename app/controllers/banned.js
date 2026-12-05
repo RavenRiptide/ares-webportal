@@ -16,6 +16,7 @@ export default Controller.extend({
     this.set('banReason', '');
     this.set('banPlayerObj', null);
     this.set('banPlayerReason', '');
+    this.set('removedNote', null); // Emblem of Ea: Custom Ares change: the note after removing a site (alttracker)
   },
     
   @action
@@ -33,6 +34,7 @@ export default Controller.extend({
         return;
       }            
       this.send('reloadModel');
+      this.set('removedNote', response.note); // Emblem of Ea: Custom Ares change: the player's ban stays until it's lifted on Alt Lookup (alttracker)
       this.flashMessages.success("Ban removed.");
     });
   }, 

@@ -1,0 +1,285 @@
+{{!-- Emblem of Ea: the Alt Registration tab, on the profile and in chargen. --}}
+<div class="alt-registration {{if this.isChargen "alt-registration-chargen"}}">
+  {{#if this.loadError}}
+    <div class="alert alert-danger">{{this.loadError}}</div>
+  {{else if this.data}}
+
+    {{#if (not this.data.can_view)}}
+      <p>Only {{this.name}}'s player can register {{this.name}}.</p>
+
+    {{else if (not this.data.registered)}}
+      {{#if this.data.is_self}}
+        <section class="alt-registration-box">
+          {{#if this.isChargen}}
+            <div class="cg-tip"><AnsiFormat @text={{@blurb}} /></div>
+            <div class="alert alert-info" role="status">{{this.name}} isn't registered yet. You can submit your application without registering, but staff can't approve {{this.name}} until you register.</div>
+          {{else}}
+            <h2>Register {{this.name}}</h2>
+            <div class="alert alert-info" role="status">{{this.name}} isn't registered yet.</div>
+            <div class="cg-tip"><AnsiFormat @text={{@blurb}} /></div>
+          {{/if}}
+
+          <form {{on "submit" this.register}}>
+            <div class="form-item">
+              <div class="form-item-label" id="alt-registration-kind-label"><b>First Character?</b></div>
+              <div class="form-item-entry" role="radiogroup" aria-labelledby="alt-registration-kind-label">
+                <label class="alt-registration-choice">
+                  <input type="radio" name="alt-registration-kind" checked={{this.isFirst}} {{on "change" (fn this.pick "first")}}>
+                  Yes, this is my first character on Emblem of Ea.
+                </label>
+                <label class="alt-registration-choice">
+                  <input type="radio" name="alt-registration-kind" checked={{not this.isFirst}} {{on "change" (fn this.pick "alt")}}>
+                  No, I already have a character here.
+                </label>
+                <div class="cg-tip">
+                  {{#if this.isFirst}}
+                    Register an email address and choose a code word.
+                  {{else}}
+                    You'll add this character to your existing registration record.
+                  {{/if}}
+                </div>
+              </div>
+            </div>
+
+            {{#if this.isFirst}}
+              <div class="form-item">
+                <div class="form-item-label"><label for="alt-registration-email"><b>Email</b></label></div>
+                <div class="form-item-entry">
+                  <input id="alt-registration-email" type="email" class="form-control" value={{this.drafts.email}} {{on "input" (fn this.update "email")}}>
+                  <div class="cg-tip">Staff can use your email address to see which characters you play. (The game will not send you emails.)</div>
+                </div>
+              </div>
+              <div class="form-item">
+                <div class="form-item-label"><label for="alt-registration-codeword"><b>Code Word</b></label></div>
+                <div class="form-item-entry">
+                  <input id="alt-registration-codeword" type="password" class="form-control" value={{this.drafts.codeword}} {{on "input" (fn this.update "codeword")}}>
+                  <div class="cg-tip">Your code word can be any word or phrase. You'll need this code word to register another character to your registration record, and staff will ask you for it if you lose your password and need help logging back into your character.</div>
+                </div>
+              </div>
+            {{else}}
+              <div class="form-item">
+                <div class="form-item-label"><label for="alt-registration-who"><b>Character or Email</b></label></div>
+                <div class="form-item-entry">
+                  <input id="alt-registration-who" type="text" class="form-control" value={{this.drafts.who}} {{on "input" (fn this.update "who")}}>
+                  <div class="cg-tip">Enter the name of another of your characters, or the email you registered.</div>
+                </div>
+              </div>
+              <div class="form-item">
+                <div class="form-item-label"><label for="alt-registration-who-codeword"><b>Code Word</b></label></div>
+                <div class="form-item-entry">
+                  <input id="alt-registration-who-codeword" type="password" class="form-control" value={{this.drafts.whoCodeword}} {{on "input" (fn this.update "whoCodeword")}}>
+                  <div class="cg-tip">Enter the code word you chose when you first registered.</div>
+                </div>
+              </div>
+            {{/if}}
+
+            <div class="alt-registration-actions">
+              <button class="btn btn-primary" type="submit" disabled={{this.busy}}>Register {{this.name}}</button>
+            </div>
+          </form>
+
+          {{#if this.registerStatus}}
+            <div class="alert {{if this.registerStatus.ok "alert-success" "alert-danger"}}" role="status">{{this.registerStatus.text}}</div>
+          {{/if}}
+        </section>
+      {{else}}
+        <section class="alt-registration-box">
+          {{#unless this.isChargen}}<h2>Registration</h2>{{/unless}}
+          <p>{{this.name}} isn't registered to an email address.</p>
+        </section>
+      {{/if}}
+
+      {{#if (and this.data.is_staff (not this.isChargen))}}
+        <section class="alt-registration-box">
+          <h2>Staff Tools</h2>
+          <p class="alt-registration-hint">For more information about managing alts, see <LinkTo @route="help-topic" @model="manage_alts">Managing Alts</LinkTo>.</p>
+          <div class="alt-registration-act">
+            <h3>Register {{this.name}} with another player</h3>
+            <p>{{this.name}} joins the registration of the character you specify. You don't need the player's code word.</p>
+            <form class="alt-registration-row" {{on "submit" this.addAlt}}>
+              <div>
+                <label class="alt-registration-label" for="alt-registration-existing">Existing character</label>
+                <input id="alt-registration-existing" type="text" class="form-control" placeholder="Character name" value={{this.drafts.existing}} {{on "input" (fn this.update "existing")}}>
+              </div>
+              <button class="btn btn-secondary" type="submit" disabled={{this.busy}}>Register as Alt</button>
+            </form>
+          </div>
+          {{#if this.staffStatus}}
+            <div class="alert {{if this.staffStatus.ok "alert-success" "alert-danger"}}" role="status">{{this.staffStatus.text}}</div>
+          {{/if}}
+        </section>
+      {{/if}}
+
+    {{else if this.isChargen}}
+      {{!-- Chargen, registered. --}}
+      <section class="alt-registration-box">
+        {{#if this.data.is_own}}
+          <div class="alert alert-success" role="status">{{this.name}} is registered. Your registered characters are {{this.data.characters_text}}.</div>
+        {{/if}}
+        <div>
+          <div class="form-item">
+            <div class="form-item-label"><b>Email</b></div>
+            <div class="form-item-entry">{{this.data.email}}</div>
+          </div>
+          <div class="form-item">
+            <div class="form-item-label"><b>Code Word</b></div>
+            <div class="form-item-entry">
+              {{if this.shown this.data.codeword "••••••••"}}
+              <button class="btn btn-secondary btn-sm alt-registration-toggle" type="button" aria-pressed={{if this.shown "true" "false"}} {{on "click" this.toggle}}>{{if this.shown "Hide" "Show"}}</button>
+            </div>
+          </div>
+          <div class="form-item">
+            <div class="form-item-label"><b>Characters</b></div>
+            <div class="form-item-entry">{{this.data.characters_text}}</div>
+          </div>
+        </div>
+        <div class="cg-tip">To change your email or code word, open the Alt Registration tab on any of your characters' profiles. For more information about registering, see <LinkTo @route="help-topic" @model="register">Registering Alts</LinkTo>.</div>
+
+        {{#if this.data.is_self}}
+          <details class="alt-registration-details">
+            <summary>Did you register {{this.name}} to the wrong email?</summary>
+            <p>Register {{this.name}} again with the right email or another character's name. {{this.name}} moves to that registration, and your other characters stay where they are.</p>
+            <form {{on "submit" this.move}}>
+              <div class="form-item">
+                <div class="form-item-label"><label for="alt-registration-move-target"><b>Character or Email</b></label></div>
+                <div class="form-item-entry">
+                  <input id="alt-registration-move-target" type="text" class="form-control" value={{this.drafts.moveTarget}} {{on "input" (fn this.update "moveTarget")}}>
+                  <div class="cg-tip">Enter the right email, or the name of another of your characters.</div>
+                </div>
+              </div>
+              <div class="form-item">
+                <div class="form-item-label"><label for="alt-registration-move-codeword"><b>Code Word</b></label></div>
+                <div class="form-item-entry">
+                  <input id="alt-registration-move-codeword" type="password" class="form-control" value={{this.drafts.moveCodeword}} {{on "input" (fn this.update "moveCodeword")}}>
+                  <div class="cg-tip">Enter the code word for that registration.</div>
+                </div>
+              </div>
+              <div class="alt-registration-actions">
+                <button class="btn btn-primary" type="submit" disabled={{this.busy}}>Register {{this.name}}</button>
+              </div>
+            </form>
+            {{#if this.moveStatus}}
+              <div class="alert {{if this.moveStatus.ok "alert-success" "alert-danger"}}" role="status">{{this.moveStatus.text}}</div>
+            {{/if}}
+          </details>
+        {{/if}}
+      </section>
+
+    {{else}}
+      {{!-- Profile, registered. --}}
+      {{#if this.staffOnly}}
+        <div class="alert alert-info">You can see this tab because you're staff who can manage alts. {{this.name}}'s player sees the registration too, without the staff tools.</div>
+      {{/if}}
+
+      {{#if this.registerStatus}}
+        <div class="alert {{if this.registerStatus.ok "alert-success" "alert-danger"}}" role="status">{{this.registerStatus.text}}</div>
+      {{/if}}
+
+      <section class="alt-registration-box">
+        <div class="alt-registration-heading">
+          <h2>{{if this.data.is_own "Your Registration" "Registration"}}</h2>
+          <button class="btn btn-secondary" type="button" aria-pressed={{if this.shown "true" "false"}} {{on "click" this.toggle}}>{{if this.shown "Hide" "Show"}}</button>
+        </div>
+        {{#if this.data.is_own}}
+          <p class="alt-registration-hint">Only you and staff can see this tab. Changes here apply to all your registered characters. For more information about registering, see <LinkTo @route="help-topic" @model="register">Registering Alts</LinkTo>.</p>
+        {{/if}}
+        <dl class="alt-registration-facts">
+          <dt>Email</dt><dd>{{if this.shown this.data.email "••••••••"}}</dd>
+          <dt>Code word</dt><dd>{{if this.shown this.data.codeword "••••••••"}}</dd>
+          <dt>Characters</dt>
+          <dd>
+            {{#if (not this.shown)}}
+              ••••••••
+            {{else if this.data.is_own}}
+              {{this.data.characters_text}}
+            {{else}}
+              {{#each this.data.characters as |alt|}}{{alt.before}}<LinkTo @route="char" @model={{alt.name}}>{{alt.name}}</LinkTo>{{/each}}
+            {{/if}}
+          </dd>
+        </dl>
+      </section>
+
+      {{#if this.data.is_own}}
+        <section class="alt-registration-box">
+          <h2>Change Your Registration</h2>
+          <form class="alt-registration-row" {{on "submit" this.changeEmail}}>
+            <div>
+              <label class="alt-registration-label" for="alt-registration-new-email">New email</label>
+              <input id="alt-registration-new-email" type="email" class="form-control" placeholder="name@example.com" value={{this.drafts.newEmail}} {{on "input" (fn this.update "newEmail")}}>
+            </div>
+            <button class="btn btn-primary" type="submit" disabled={{this.busy}}>Change Email</button>
+          </form>
+          <form class="alt-registration-row" {{on "submit" this.changeCodeword}}>
+            <div>
+              <label class="alt-registration-label" for="alt-registration-new-codeword">New code word</label>
+              <input id="alt-registration-new-codeword" type="password" class="form-control" value={{this.drafts.newCodeword}} {{on "input" (fn this.update "newCodeword")}}>
+            </div>
+            <button class="btn btn-primary" type="submit" disabled={{this.busy}}>Change Code Word</button>
+          </form>
+          {{#if this.changeStatus}}
+            <div class="alert {{if this.changeStatus.ok "alert-success" "alert-danger"}}" role="status">{{this.changeStatus.text}}</div>
+          {{/if}}
+        </section>
+      {{/if}}
+
+      {{#if this.data.is_self}}
+        <section class="alt-registration-box">
+          <h2>Move {{this.name}} to Another Registration</h2>
+          <p>Register {{this.name}} with a different email or another character's name. {{this.name}} moves to that registration, and your other characters stay where they are.</p>
+          <form {{on "submit" this.move}}>
+            <div class="alt-registration-pair">
+              <div>
+                <label class="alt-registration-label" for="alt-registration-move-target">Email, or another character's name</label>
+                <input id="alt-registration-move-target" type="text" class="form-control" value={{this.drafts.moveTarget}} {{on "input" (fn this.update "moveTarget")}}>
+              </div>
+              <div>
+                <label class="alt-registration-label" for="alt-registration-move-codeword">Code word for that registration</label>
+                <input id="alt-registration-move-codeword" type="password" class="form-control" value={{this.drafts.moveCodeword}} {{on "input" (fn this.update "moveCodeword")}}>
+              </div>
+            </div>
+            <div class="alt-registration-actions">
+              <button class="btn btn-secondary" type="submit" disabled={{this.busy}}>Register {{this.name}}</button>
+            </div>
+          </form>
+          {{#if this.moveStatus}}
+            <div class="alert {{if this.moveStatus.ok "alert-success" "alert-danger"}}" role="status">{{this.moveStatus.text}}</div>
+          {{/if}}
+        </section>
+      {{/if}}
+
+      {{#if this.data.is_staff}}
+        <section class="alt-registration-box">
+          <h2>Staff Tools</h2>
+          <p class="alt-registration-hint">For more information about managing alts, see <LinkTo @route="help-topic" @model="manage_alts">Managing Alts</LinkTo>.</p>
+
+          <div class="alt-registration-act">
+            <h3>Register {{this.name}} with another player</h3>
+            <p>{{this.name}} leaves the current registration and joins the registration of the character you specify. You don't need the player's code word.</p>
+            <form class="alt-registration-row" {{on "submit" this.addAlt}}>
+              <div>
+                <label class="alt-registration-label" for="alt-registration-existing">Existing character</label>
+                <input id="alt-registration-existing" type="text" class="form-control" placeholder="Character name" value={{this.drafts.existing}} {{on "input" (fn this.update "existing")}}>
+              </div>
+              <button class="btn btn-secondary" type="submit" disabled={{this.busy}}>Register as Alt</button>
+            </form>
+          </div>
+
+          <div class="alt-registration-act">
+            <h3>Unregister {{this.name}}</h3>
+            <p>This removes {{this.name}} from the registration for {{this.data.email}}. {{this.name}} stays approved, and the player's other characters stay registered. The player can register {{this.name}} again with their email and code word.</p>
+            <div><button class="btn btn-warning" type="button" disabled={{this.busy}} {{on "click" this.unregister}}>Unregister {{this.name}}</button></div>
+          </div>
+
+          {{#if this.staffStatus}}
+            <div class="alert {{if this.staffStatus.ok "alert-success" "alert-danger"}}" role="status">{{this.staffStatus.text}}</div>
+          {{/if}}
+
+          <div class="alt-registration-act">
+            <h3>Ban this player</h3>
+            <p>Admins ban players from the <LinkTo @route="banned">Banned</LinkTo> page. A ban covers all of this player's characters ({{this.data.characters_text}}): it blocks their IP addresses, disconnects them, resets their passwords, and stops anyone registering with {{this.data.email}}. The characters keep their approval, and <LinkTo @route="alt-lookup">Alt Lookup</LinkTo> keeps a record of the ban.</p>
+          </div>
+        </section>
+      {{/if}}
+    {{/if}}
+  {{/if}}
+</div>

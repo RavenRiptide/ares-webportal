@@ -92,7 +92,7 @@
 
     <div>
       <h3>Support Benefit</h3>
-      <div class="pf2-note">{{{ansi-format text=c.support}}}</div>
+      <div class="pf2-note"><AnsiFormat @text={{c.support}} /></div>
     </div>
 
     <div>
@@ -100,7 +100,7 @@
       {{#if c.maneuver.later}}
         <div class="pf2-note">{{c.name}} learns {{c.maneuver.later}} when it becomes nimble or savage.</div>
       {{else}}
-        <div class="pf2-note"><b>{{c.maneuver.name}}</b><div>{{{ansi-format text=c.maneuver.description}}}</div></div>
+        <div class="pf2-note"><b>{{c.maneuver.name}}</b><div><AnsiFormat @text={{c.maneuver.description}} /></div></div>
       {{/if}}
     </div>
 
@@ -110,7 +110,7 @@
         <table class="pf2-table">
           <tbody>
             {{#each c.specializations as |one|}}
-              <tr><th scope="row" class="pf2-table-head">{{one.name}}</th><td>{{{ansi-format text=one.description}}}</td></tr>
+              <tr><th scope="row" class="pf2-table-head">{{one.name}}</th><td><AnsiFormat @text={{one.description}} /></td></tr>
             {{/each}}
           </tbody>
         </table>

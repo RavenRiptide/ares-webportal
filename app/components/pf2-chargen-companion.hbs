@@ -36,7 +36,7 @@ the character has a companion, its name to set. --}}
           <dl class="pf2-chargen-facts">
             {{#each @companion.stats.facts as |fact|}}
               <dt>{{fact.label}}</dt>
-              <dd>{{#if fact.html}}{{{ansi-format text=fact.html}}}{{else}}{{fact.value}}{{/if}}</dd>
+              <dd>{{#if fact.html}}<AnsiFormat @text={{fact.html}} />{{else}}{{fact.value}}{{/if}}</dd>
             {{/each}}
           </dl>
         </section>

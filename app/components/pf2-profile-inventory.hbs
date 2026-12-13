@@ -85,6 +85,22 @@
       </div>
     {{/if}}
 
+    {{#if g.assistive.length}}
+      <div>
+        <h3>Assistive Items</h3>
+        <div class="pf2-scroll">
+          <table class="pf2-table">
+            <thead><tr><th>Name</th><th>Bulk</th><th>Equipped</th></tr></thead>
+            <tbody>
+              {{#each g.assistive as |one|}}
+                <tr><td><Pf2Name @item={{one.item}} @plain={{true}} /></td><td>{{one.bulk}}</td><td>{{if one.equipped "Yes" "No"}}</td></tr>
+              {{/each}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {{/if}}
+
     {{#if g.companion_worn}}
       <div>
         <h3>Worn by {{g.companion_worn.name}}</h3>

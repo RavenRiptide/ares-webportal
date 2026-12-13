@@ -27,6 +27,7 @@ export default class Pf2ProfileInventory extends Pf2ProfileTab {
         'armor',
         'shields',
         'worn',
+        'assistive',
         'gear',
         'consumables',
         'bags',

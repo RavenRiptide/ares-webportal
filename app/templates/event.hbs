@@ -93,7 +93,7 @@
 
 <div class="action-buttons">
   {{#if this.model.can_manage}}
-      <button {{on 'click' this.createScene}} class="btn btn-secondary">Create Scene</button>
+      <button {{on 'click' this.createScene}} class="btn btn-secondary">{{if this.model.open_scene_id "Join Scene" "Create Scene"}}</button> {{! Emblem of Ea: Custom Ares change: one open scene per event (eaevents) }}
       <button {{on 'click' this.showActionConfirmation}} class="btn btn-warning">Delete</button>
       <LinkTo @route="event-edit" @model={{this.model.id}} class="btn btn-primary">Edit</LinkTo>
   {{/if}}

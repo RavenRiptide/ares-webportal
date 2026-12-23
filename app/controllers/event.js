@@ -38,7 +38,7 @@ export default Controller.extend(AuthenticatedController, ConfirmAction, {
         return;
       }
       this.router.transitionTo('play');
-      this.flashMessages.success('Event scene created!');
+      this.flashMessages.success(response.existing ? "Joined the event's scene." : 'Event scene created!'); // Emblem of Ea: Custom Ares change: one open scene per event (eaevents)
     });
   },
         

@@ -1,4 +1,4 @@
-{{! Emblem of Ea: player count, level range, and death consent rows for the event page's details table. }}
+{{! Emblem of Ea: player count, level range, death consent, and scene rows for the event page's details table. }}
 <tr>
   <td>
     <b>Players:</b>
@@ -29,6 +29,17 @@
   </td>
   <td>
     <span class="badge rounded-pill bg-danger">DEATH CONSENT</span>
+  </td>
+</tr>
+{{/if}}
+
+{{#if @event.open_scene_id}}
+<tr>
+  <td>
+    <b>Scene:</b>
+  </td>
+  <td>
+    <LinkTo @route="scene-live" @model={{@event.open_scene_id}}>Scene {{@event.open_scene_id}}</LinkTo>
   </td>
 </tr>
 {{/if}}

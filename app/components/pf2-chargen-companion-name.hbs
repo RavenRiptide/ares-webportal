@@ -1,0 +1,13 @@
+{{!-- Emblem of Ea: an animal companion's name to set, on the chargen tab's Animal Companion part and on the Level
+Advancement tab. The game sends its label, the name it has, and a hint. --}}
+<h3>Name</h3>
+<div class="pf2-chargen-halves">
+  <div>
+    <label class="pf2-label" for="pf2-cg-companion-name">{{@name.label}}</label>
+    <div class="pf2-chargen-chosen">
+      <input id="pf2-cg-companion-name" type="text" class="form-control pf2-chargen-text" value={{@name.value}} disabled={{@tab.busy}} {{on "input" (fn @tab.draft "companion-name")}}>
+      <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.nameCompanion @name.value)}}>Set Name</button>
+    </div>
+    <p class="pf2-hint">{{@name.hint}}</p>
+  </div>
+</div>

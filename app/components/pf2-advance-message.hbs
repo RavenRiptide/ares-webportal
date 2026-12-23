@@ -1,0 +1,10 @@
+{{!-- Emblem of Ea: what the game said about the last change on the Level Advancement tab: why it was refused, or what it
+did. The keyboard's place moves here after a choice. --}}
+{{#if @tab.refused}}
+  <div id="pf2-adv-message" class="alert alert-danger" role="alert" tabindex="-1">{{@tab.refused}}</div>
+{{else if @tab.notices.length}}
+  <div id="pf2-adv-message" class="alert alert-info pf2-chargen-notices" role="status" tabindex="-1">
+    <div>{{#each @tab.notices as |notice|}}<p>{{notice}}</p>{{/each}}</div>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" {{on "click" @tab.closeNotices}}></button>
+  </div>
+{{/if}}

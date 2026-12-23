@@ -1,34 +1,31 @@
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
-import Pf2ProfileTab from '../utils/pf2-profile-tab';
+import Pf2PickerTab from '../utils/pf2-picker-tab';
 
 // Emblem of Ea: the Pathfinder 2e tab of the chargen page. It shows the sheet as the game has it, and on steps 1 to 4
 // it sends each choice to the game the moment the player makes it. The game decides everything: which
 // options to offer, whether a choice goes through, and what's left. This only lays out what it sends back. A player
 // can also make choices in the game, so the tab asks again whenever the window comes back into view.
-export default class Pf2Chargen extends Pf2ProfileTab {
+export default class Pf2Chargen extends Pf2PickerTab {
   // The step being looked at, when it isn't the one the character is at.
   @tracked picked = null;
-  // A choice is on its way to the game.
-  @tracked busy = false;
-  // Why the game refused the last choice, and what it said about the last one that went through.
-  @tracked refused = null;
-  @tracked notices = [];
   // The player asked to go back a step and hasn't confirmed it yet.
   @tracked confirmingBack = false;
   @tracked search = '';
   @tracked language = '';
-  // Step 4: which part is shown (feats, spells, the familiar or pet, or the animal companion), the list open in the
-  // picker, the picker row whose card is shown beside it, the chosen feat or pick whose card is open in place (as
-  // "<where>:<card key>"), and what the player has typed or selected for a detail but not yet set, by field.
+  // Step 4: which part is shown (feats, spells, the familiar or pet, or the animal companion).
   @tracked part = 'feats';
-  @tracked picker = null;
-  @tracked selected = null;
-  @tracked expanded = null;
-  @tracked drafts = {};
 
   get request() {
     return 'pf2ChargenState';
+  }
+
+  get optionsRequest() {
+    return 'pf2ChargenOptions';
+  }
+
+  optionsArgs(picker) {
+    return { replace: picker.replace || '' };
   }
 
   constructor(owner, args) {
@@ -47,7 +44,6 @@ export default class Pf2Chargen extends Pf2ProfileTab {
 
   willDestroy() {
     super.willDestroy(...arguments);
-    clearTimeout(this.filterTimer);
     window.removeEventListener('focus', this.refresh);
     document.removeEventListener('visibilitychange', this.refresh);
   }
@@ -101,34 +97,8 @@ export default class Pf2Chargen extends Pf2ProfileTab {
     return parts.includes(this.part) ? this.part : 'feats';
   }
 
-  // A pet's two abilities and, when either is one that asks for a Speed (Fast Movement), the Speeds the game says it
-  // can raise beside the other one.
-  get petSlots() {
-    let pet = this.controls.familiar?.pet;
-    if (!pet) return [];
-    let held = pet.value || [];
-    let first = this.drafts['pet-first'] ?? held[0]?.name ?? '';
-    let second = this.drafts['pet-second'] ?? held[1]?.name ?? '';
-    let slots = [
-      { key: 'pet-first', label: 'First ability', options: pet.options, value: first },
-      { key: 'pet-second', label: 'Second ability', options: pet.options, value: second },
-    ];
-    let asking = [first, second].find((name) => pet.choice.includes(name));
-    if (asking) {
-      let other = asking === first ? second : first;
-      let chosen = held.find((one) => one.name === asking)?.choice || '';
-      slots.push({
-        key: 'pet-speed',
-        label: 'Fast Movement Speed',
-        options: other ? pet.speeds[other] || [] : [],
-        value: this.drafts['pet-speed'] ?? chosen,
-      });
-    }
-    return slots;
-  }
-
-  get petReady() {
-    return this.petSlots.length > 1 && this.petSlots.every((slot) => slot.value);
+  get familiarControls() {
+    return this.controls.familiar;
   }
 
   // Skills and lores whose names include what the player typed: a free skill on step 3, or one a feat reopened.
@@ -168,7 +138,6 @@ export default class Pf2Chargen extends Pf2ProfileTab {
     if (!answer.refused) {
       this.picker = null;
       this.selected = null;
-      this.drafts = {};
     }
     this.openNextSlot(was);
   }
@@ -191,35 +160,6 @@ export default class Pf2Chargen extends Pf2ProfileTab {
     if (this.picker && (!this.picker.feats || open.some((kind) => kind.element === this.picker.element))) return;
     if (open.length) this.openPicker(open[0].element, open[0].heading);
     else this.picker = null;
-  }
-
-  // One page of the list open in the picker, from the game, which filters it and says which options can be selected.
-  async loadOptions(append) {
-    let picker = this.picker;
-    if (!picker) return;
-    let page = append ? picker.page + 1 : 1;
-    let answer = await this.gameApi.request('pf2ChargenOptions', {
-      id: this.args.char?.id,
-      element: picker.element,
-      filter: picker.filter,
-      page,
-      all: picker.all,
-      replace: picker.replace || '',
-    });
-    if (this.isDestroying || this.isDestroyed || this.picker?.element !== picker.element) return;
-
-    if (!answer || answer.error) {
-      this.picker = { ...this.picker, error: answer?.error || 'The game did not answer.', loaded: true };
-      return;
-    }
-    this.picker = {
-      ...this.picker,
-      page,
-      more: answer.more,
-      rows: append ? [...this.picker.rows, ...answer.rows] : answer.rows,
-      error: null,
-      loaded: true,
-    };
   }
 
   act(name, args) {
@@ -297,83 +237,21 @@ export default class Pf2Chargen extends Pf2ProfileTab {
     this.openNextSlot();
   }
 
-  // Opens the picker on a feat slot's list or a long choice's. A feat list's element is "feat:<type>", a choice's
-  // "choice:<name>".
+  // Opens the picker on a feat slot's list or a long choice's.
   @action
   openPicker(element, heading) {
-    this.picker = {
-      element,
-      heading,
-      feats: element.startsWith('feat:'),
-      choice: element.startsWith('choice:'),
-      filter: '',
-      all: false,
-      page: 1,
-      rows: [],
-      more: false,
-      loaded: false,
-    };
-    this.selected = null;
-    this.loadOptions(false);
+    this.openList(element, heading);
   }
 
   // Opens the picker on a spell list's rank ("spell:<list>:<rank>"), or, given a chosen spell's row, on the spells
   // that could take its place.
   @action
   openSpellPicker(element, heading, row) {
-    this.picker = {
-      element,
-      heading,
+    this.openList(element, heading, {
       list: element.split(':')[1],
       replace: row ? row.name : null,
       replaceLine: row ? row.replace_line : null,
-      filter: '',
-      all: false,
-      page: 1,
-      rows: [],
-      more: false,
-      loaded: false,
-    };
-    this.selected = null;
-    this.loadOptions(false);
-  }
-
-  @action
-  closePicker() {
-    this.picker = null;
-    this.selected = null;
-  }
-
-  // Asks the game again a moment after the player stops typing.
-  @action
-  setFilter(event) {
-    let filter = event.target.value;
-    this.picker = { ...this.picker, filter };
-    clearTimeout(this.filterTimer);
-    this.filterTimer = setTimeout(() => this.loadOptions(false), 300);
-  }
-
-  @action
-  toggleAll(event) {
-    this.picker = { ...this.picker, all: event.target.checked };
-    this.loadOptions(false);
-  }
-
-  @action
-  moreOptions() {
-    this.loadOptions(true);
-  }
-
-  // Shows a picker row's card beside the list.
-  @action
-  showCard(row) {
-    this.selected = row;
-  }
-
-  // Opens or closes a chosen feat's or pick's card in place.
-  @action
-  toggleCard(place) {
-    this.expanded = this.expanded === place ? null : place;
+    });
   }
 
   // Selects the option a row offers, for the list the picker has open.
@@ -409,41 +287,6 @@ export default class Pf2Chargen extends Pf2ProfileTab {
     this.act('choose_divine_font', { font });
   }
 
-  // Keeps what the player typed or selected for a detail until they set it.
-  @action
-  draft(field, event) {
-    this.drafts = { ...this.drafts, [field]: event.target.value };
-  }
-
-  @action
-  setDetail(field, current) {
-    this.act('set_familiar_detail', { field, value: this.drafts[field] ?? current ?? '' });
-  }
-
-  @action
-  setSpecific(current) {
-    this.act('choose_specific_familiar', { name: this.drafts.specific ?? current });
-  }
-
-  @action
-  setFamiliarChoice(word, current) {
-    this.act('make_familiar_choice', { choice: word, answer: this.drafts[`choice-${word}`] ?? current ?? '' });
-  }
-
-  // The two abilities as the game reads them: "Fast Movement (land), Tough".
-  @action
-  setPetAbilities() {
-    let [first, second, speed] = this.petSlots;
-    let choosing = this.controls.familiar.pet.choice;
-    let named = (slot) => (speed && choosing.includes(slot.value) ? `${slot.value} (${speed.value})` : slot.value);
-    this.act('choose_pet_abilities', { abilities: `${named(first)}, ${named(second)}` });
-  }
-
-  @action
-  nameCompanion(current) {
-    this.act('name_companion', { name: this.drafts['companion-name'] ?? current ?? '' });
-  }
-
   @action
   chooseOption(option, value) {
     this.act('choose_option', { option, value });
@@ -467,12 +310,6 @@ export default class Pf2Chargen extends Pf2ProfileTab {
   @action
   stay() {
     this.confirmingBack = false;
-  }
-
-  // Clears what the game said about the last choice. The next choice replaces it anyway.
-  @action
-  closeNotices() {
-    this.notices = [];
   }
 
   @action

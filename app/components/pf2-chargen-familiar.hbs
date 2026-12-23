@@ -1,44 +1,50 @@
-{{!-- Emblem of Ea: step 4 of the chargen tab, its Familiar or Pet part. The game sends the familiar's details with
-their values, the forms, the specific familiars it can be, the choices a specific familiar asks for, a plain pet's
-abilities with the speeds Fast Movement can raise beside each other ability, and the rows of its box. Each detail is
-saved with its own Set button, and a pet's two abilities with one. --}}
+{{!-- Emblem of Ea: step 4 of the chargen tab, its Familiar or Pet part, which the Level Advancement tab also shows
+under its own @heading. The game sends the familiar's details with their values, the forms, the specific familiars it
+can be, the choices a specific familiar asks for, a plain pet's abilities with the speeds Fast Movement can raise beside
+each other ability, and the rows of its box. Each detail is saved with its own Set button, and a pet's two abilities
+with one. A list shows what's selected until it's set. An approved familiar a level raises has no details to set,
+only its specific familiar and choices. --}}
 <section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-cg-familiar">
-  <h2 id="pf2-cg-familiar">Familiar or Pet</h2>
+  <h2 id="pf2-cg-familiar">{{@heading}}</h2>
 
-  <h3>Details</h3>
-  <div class="pf2-chargen-halves">
-    <div>
-      {{#each @familiar.fields as |field|}}
-        <div class="pf2-chargen-source">
-          <label class="pf2-label" for="pf2-cg-familiar-{{field.field}}">{{field.label}}</label>
-          <div class="pf2-chargen-chosen">
-            {{#if field.options}}
-              <select id="pf2-cg-familiar-{{field.field}}" class="form-select" disabled={{@tab.busy}} {{on "change" (fn @tab.draft field.field)}}>
-                <option value="" selected={{not field.value}}>{{@notChosen}}</option>
-                {{#each field.options as |form|}}<option value={{form.value}} selected={{eq form.value field.value}}>{{form.label}}</option>{{/each}}
-              </select>
-            {{else}}
-              <input id="pf2-cg-familiar-{{field.field}}" type="text" class="form-control pf2-chargen-text" value={{field.value}} disabled={{@tab.busy}} {{on "input" (fn @tab.draft field.field)}}>
-            {{/if}}
-            <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.setDetail field.field field.value)}}>Set</button>
+  {{#if @familiar.fields}}
+    <h3>Details</h3>
+    <div class="pf2-chargen-halves">
+      <div>
+        {{#each @familiar.fields as |field|}}
+          <div class="pf2-chargen-source">
+            <label class="pf2-label" for="pf2-cg-familiar-{{field.field}}">{{field.label}}</label>
+            <div class="pf2-chargen-chosen">
+              {{#if field.options}}
+                <select id="pf2-cg-familiar-{{field.field}}" class="form-select" disabled={{@tab.busy}} {{on "change" (fn @tab.draft field.field)}}>
+                  <option value="" selected={{not (or (get @tab.drafts field.field) field.value)}}>{{@notChosen}}</option>
+                  {{#each field.options as |form|}}<option value={{form.value}} selected={{eq form.value (or (get @tab.drafts field.field) field.value)}}>{{form.label}}</option>{{/each}}
+                </select>
+              {{else}}
+                <input id="pf2-cg-familiar-{{field.field}}" type="text" class="form-control pf2-chargen-text" value={{field.value}} disabled={{@tab.busy}} {{on "input" (fn @tab.draft field.field)}}>
+              {{/if}}
+              <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.setDetail field.field field.value)}}>Set</button>
+            </div>
+            <p class="pf2-hint">{{field.hint}}</p>
           </div>
-          <p class="pf2-hint">{{field.hint}}</p>
-        </div>
-      {{/each}}
-    </div>
+        {{/each}}
+      </div>
 
-    <section class="pf2-chargen-held" aria-labelledby="pf2-cg-your-familiar">
-      <h4 id="pf2-cg-your-familiar">{{@familiar.title}}</h4>
-      <table class="pf2-table">
-        <tbody>
-          {{#each @familiar.rows as |row|}}
-            <tr><th scope="row" class="pf2-table-head">{{row.label}}</th><td>{{row.value}}</td></tr>
-          {{/each}}
-        </tbody>
-      </table>
-      <p class="pf2-hint">{{@familiar.approval}}</p>
-    </section>
-  </div>
+      <section class="pf2-chargen-held" aria-labelledby="pf2-cg-your-familiar">
+        <h4 id="pf2-cg-your-familiar">{{@familiar.title}}</h4>
+        <table class="pf2-table">
+          <tbody>
+            {{#each @familiar.rows as |row|}}
+              <tr><th scope="row" class="pf2-table-head">{{row.label}}</th><td>{{row.value}}</td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+        <p class="pf2-hint">{{@familiar.approval}}</p>
+      </section>
+    </div>
+  {{else}}
+    <p class="pf2-hint">{{@familiar.approval}}</p>
+  {{/if}}
 
   {{#if @familiar.specific}}
     <h3>Specific Familiar</h3>
@@ -48,7 +54,7 @@ saved with its own Set button, and a pet's two abilities with one. --}}
         <div class="pf2-chargen-chosen">
           <select id="pf2-cg-familiar-specific" class="form-select" disabled={{@tab.busy}} {{on "change" (fn @tab.draft "specific")}}>
             {{#each @familiar.specific.options as |name|}}
-              <option value={{name}} selected={{if @familiar.specific.value (eq name @familiar.specific.value) (eq name "None")}}>{{name}}</option>
+              <option value={{name}} selected={{eq name (or @tab.drafts.specific @familiar.specific.value "None")}}>{{name}}</option>
             {{/each}}
           </select>
           <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.setSpecific (or @familiar.specific.value "None"))}}>Set</button>
@@ -67,8 +73,8 @@ saved with its own Set button, and a pet's two abilities with one. --}}
             <label class="pf2-label" for="pf2-cg-familiar-choice-{{choice.word}}">{{choice.label}}</label>
             <div class="pf2-chargen-chosen">
               <select id="pf2-cg-familiar-choice-{{choice.word}}" class="form-select" disabled={{@tab.busy}} {{on "change" (fn @tab.draft (concat "choice-" choice.word))}}>
-                <option value="" selected={{not choice.value}}>{{@notChosen}}</option>
-                {{#each choice.options as |name|}}<option value={{name}} selected={{eq name choice.value}}>{{name}}</option>{{/each}}
+                <option value="" selected={{not (or (get @tab.drafts (concat "choice-" choice.word)) choice.value)}}>{{@notChosen}}</option>
+                {{#each choice.options as |name|}}<option value={{name}} selected={{eq name (or (get @tab.drafts (concat "choice-" choice.word)) choice.value)}}>{{name}}</option>{{/each}}
               </select>
               <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.setFamiliarChoice choice.word choice.value)}}>Set</button>
             </div>

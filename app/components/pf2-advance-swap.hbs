@@ -1,0 +1,16 @@
+{{!-- Emblem of Ea: the one spell a spontaneous caster may swap as they gain a level, on the Level Advancement tab. It's
+optional, so it isn't among what's left. The player selects the spell to swap out, then its replacement from the
+picker, which lists the spells the game would take in its place. --}}
+<h3>{{@swap.heading}}</h3>
+<p>{{@swap.line}}</p>
+<label class="pf2-label" for="pf2-adv-swap-out">{{@swap.label}}</label>
+<div class="pf2-chargen-chosen">
+  <select id="pf2-adv-swap-out" class="form-select" disabled={{@tab.busy}} {{on "change" (fn @tab.draft "swap")}}>
+    <option value="" selected={{not @tab.swapOut}}>Choose a spell</option>
+    {{#each @swap.options as |one|}}<option value={{one.label}} selected={{eq one.label @tab.swapOut.label}}>{{one.label}}</option>{{/each}}
+  </select>
+  <button type="button" class="btn btn-secondary" disabled={{or @tab.busy (not @tab.swapOut)}} {{on "click" (fn @tab.openSwap @swap.replace_heading)}}>{{@swap.replace_heading}}</button>
+</div>
+{{#if @tab.picker.swap}}
+  <Pf2ChargenPicker @picker={{@tab.picker}} @words={{@words}} @tab={{@tab}} />
+{{/if}}

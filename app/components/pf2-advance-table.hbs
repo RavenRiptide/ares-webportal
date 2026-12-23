@@ -1,0 +1,27 @@
+{{!-- Emblem of Ea: one group of the Level Advancement tab as a table, a label beside each value. A row's value is named
+things that open their cards (items), a spell list by rank (ranks), rows of its own (rows, as a companion's are), or
+text. A row's label is its label or, for the companion and familiar, its heading. --}}
+<table class="pf2-table pf2-advance-table">
+  <tbody>
+    {{#each @rows as |row|}}
+      <tr>
+        <th scope="row" class="pf2-table-head">{{or row.label row.heading}}</th>
+        <td>
+          {{#if row.items}}
+            <Pf2Items @items={{row.items}} />
+          {{else if row.ranks}}
+            {{#each row.ranks as |rank|}}
+              <div class="pf2-advance-part"><span class="pf2-label">{{rank.rank}}</span> <Pf2Items @items={{rank.spells}} /></div>
+            {{/each}}
+          {{else if row.rows}}
+            {{#each row.rows as |part|}}
+              <div class="pf2-advance-part"><span class="pf2-label">{{part.heading}}</span> {{part.text}}</div>
+            {{/each}}
+          {{else}}
+            {{row.text}}
+          {{/if}}
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

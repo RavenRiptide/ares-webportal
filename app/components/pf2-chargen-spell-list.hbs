@@ -1,8 +1,9 @@
 {{!-- Emblem of Ea: one spell list on step 4 of the chargen tab (a class's list, the innate spells, or the makeshift
-staff), as the game sends it: the ranks with picks left, each opening the picker, and a box of the spells chosen, each
-with Replace. The picker lists only spells the game would take, and in replace mode, the ones that could take the
-chosen spell's place. While the picker is open on this list, it takes the full width, with the box of chosen spells
-under it. @key is the list's word in its options' element ("spell:<key>:<rank>"). --}}
+staff), or on the Level Advancement tab, as the game sends it: the ranks with picks left, each opening the picker, and,
+when the list has a title, a box of the spells chosen, each with Replace. The picker lists only spells the game would
+take, and in replace mode, the ones that could take the chosen spell's place. While the picker is open on this list, it
+takes the full width, with the box of chosen spells under it. @key names the list as the tab's picker does
+(`picker.list`). --}}
 <div class="pf2-chargen-halves {{if (eq @tab.picker.list @key) 'pf2-chargen-halves-picking'}}">
   {{#if (or @group.open.length @group.lines.length (and @tab.picker.replace (eq @tab.picker.list @key)))}}
     <div>
@@ -22,25 +23,27 @@ under it. @key is the list's word in its options' element ("spell:<key>:<rank>")
     </div>
   {{/if}}
 
-  <section class="pf2-chargen-held" aria-label={{@group.title}}>
-    <h4>{{@group.title}}</h4>
-    {{#if @group.spells.length}}
-      <table class="pf2-table">
-        <thead><tr><th scope="col">Rank</th><th scope="col">Spell</th><th scope="col" class="pf2-table-head"><span class="visually-hidden">Replace</span></th></tr></thead>
-        <tbody>
-          {{#each @group.spells as |spell|}}
-            <tr class={{if (and (eq @tab.picker.element spell.element) (eq @tab.picker.replace spell.name)) "pf2-chargen-row-now"}}>
-              <td>{{spell.rank_label}}</td>
-              <td>{{spell.name}}</td>
-              <td class="pf2-table-end">
-                <button type="button" class="pf2-chargen-remove" aria-label="Replace {{spell.name}}" disabled={{@tab.busy}} {{on "click" (fn @tab.openSpellPicker spell.element spell.replace_heading spell)}}>Replace</button>
-              </td>
-            </tr>
-          {{/each}}
-        </tbody>
-      </table>
-    {{else}}
-      <p>{{@words.no_spells}}</p>
-    {{/if}}
-  </section>
+  {{#if @group.title}}
+    <section class="pf2-chargen-held" aria-label={{@group.title}}>
+      <h4>{{@group.title}}</h4>
+      {{#if @group.spells.length}}
+        <table class="pf2-table">
+          <thead><tr><th scope="col">Rank</th><th scope="col">Spell</th><th scope="col" class="pf2-table-head"><span class="visually-hidden">Replace</span></th></tr></thead>
+          <tbody>
+            {{#each @group.spells as |spell|}}
+              <tr class={{if (and (eq @tab.picker.element spell.element) (eq @tab.picker.replace spell.name)) "pf2-chargen-row-now"}}>
+                <td>{{spell.rank_label}}</td>
+                <td>{{spell.name}}</td>
+                <td class="pf2-table-end">
+                  <button type="button" class="pf2-chargen-remove" aria-label="Replace {{spell.name}}" disabled={{@tab.busy}} {{on "click" (fn @tab.openSpellPicker spell.element spell.replace_heading spell)}}>Replace</button>
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      {{else}}
+        <p>{{@words.no_spells}}</p>
+      {{/if}}
+    </section>
+  {{/if}}
 </div>

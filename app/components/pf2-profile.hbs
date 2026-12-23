@@ -15,7 +15,7 @@
         <div class="tab-cover">Pathfinder 2e</div>
       </div>
       {{#each this.tabs as |tab|}}
-        {{#if tab.opened}}
+        {{#if (and tab.opened (not-eq tab.key "advance"))}}
           <div id="pf2-profile-{{tab.key}}" class="tab-pane pf2-profile-pane {{if tab.active 'active'}}" role="tabpanel">
             {{#if (eq tab.key "sheet")}}<Pf2ProfileSheet @char={{@char}} />{{/if}}
             {{#if (eq tab.key "combat")}}<Pf2ProfileCombat @char={{@char}} />{{/if}}
@@ -27,6 +27,13 @@
           </div>
         {{/if}}
       {{/each}}
+      {{!-- The loop draws its tabs afresh each time one is opened. This tab holds choices the player hasn't sent yet, so
+      it stands outside the loop and stays as they left it. --}}
+      {{#if this.advance.opened}}
+        <div id="pf2-profile-advance" class="tab-pane pf2-profile-pane {{if this.advance.active 'active'}}" role="tabpanel">
+          <Pf2Advance @char={{@char}} />
+        </div>
+      {{/if}}
     </div>
   </section>
 {{/if}}

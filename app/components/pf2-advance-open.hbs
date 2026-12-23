@@ -1,0 +1,92 @@
+{{!-- Emblem of Ea: one pick still open on the Level Advancement tab, under its heading, with the control its kind takes.
+A long list is a closed row until it's opened, and one is open at a time. An archetype's picks after the first share its
+heading. A familiar the level gives is set up in a box of its own (components/pf2-chargen-familiar), so here it's only
+its line. --}}
+{{#if @entry.heading}}<h3>{{@entry.heading}}</h3>{{/if}}
+{{#if (eq @entry.kind "raise_ability")}}
+  <Pf2AdvanceBoosts @entry={{@entry}} @tab={{@tab}} />
+{{else if @entry.candidates}}
+  {{#if (eq @tab.picker.element @entry.key)}}
+    <Pf2AdvanceSkills @entry={{@entry}} @words={{@words}} @tab={{@tab}} />
+  {{else}}
+    <button type="button" class="pf2-chargen-slot-open" disabled={{@tab.busy}} {{on "click" (fn @tab.openRow @entry)}}>
+      <span>{{@entry.line}}</span><span aria-hidden="true">›</span>
+    </button>
+  {{/if}}
+{{else if (eq @entry.kind "language")}}
+  <p>{{@entry.count_line}}</p>
+  <div class="pf2-chargen-chosen">
+    <select class="form-select" aria-label={{@words.language_choose}} disabled={{@tab.busy}} {{on "change" (fn @tab.draft @entry.key)}}>
+      <option value="" selected={{not @entry.draft}}>{{@words.language_choose}}</option>
+      {{#each @entry.groups as |group|}}
+        <optgroup label={{group.label}}>
+          {{#each group.options as |name|}}<option value={{name}} selected={{eq name @entry.draft}}>{{name}}</option>{{/each}}
+        </optgroup>
+      {{/each}}
+    </select>
+    <button type="button" class="btn btn-secondary" disabled={{or @tab.busy (not @entry.draft)}} {{on "click" (fn @tab.pick @entry @entry.draft)}}>Learn</button>
+  </div>
+  <p class="pf2-hint">{{@entry.hint}}</p>
+{{else if (eq @entry.kind "class_option")}}
+  <p>{{@entry.line}}</p>
+  <div class="pf2-chargen-chosen">
+    <select class="form-select" aria-label={{@entry.feature}} disabled={{@tab.busy}} {{on "change" (fn @tab.draft @entry.key)}}>
+      <option value="" selected={{not @entry.draft}}>Choose an option</option>
+      {{#each @entry.options as |name|}}<option value={{name}} selected={{eq name @entry.draft}}>{{name}}</option>{{/each}}
+    </select>
+    <button type="button" class="btn btn-secondary" disabled={{or @tab.busy (not @entry.draft)}} {{on "click" (fn @tab.pick @entry @entry.draft)}}>Select</button>
+  </div>
+{{else if @entry.spellList}}
+  <Pf2AdvanceSpells @entry={{@entry}} @words={{@spellWords}} @tab={{@tab}} />
+{{else if (eq @entry.kind "signature")}}
+  <Pf2AdvanceSignature @entry={{@entry}} @tab={{@tab}} />
+{{else if (eq @entry.action "advance_archetype")}}
+  <p>{{@entry.line}}</p>
+  {{#if @entry.blocked}}
+    <p class="pf2-hint">{{@entry.blocked}}</p>
+  {{else}}
+    <div class="pf2-chargen-chosen">
+      <select class="form-select" aria-label={{@entry.line}} disabled={{@tab.busy}} {{on "change" (fn @tab.draft @entry.key)}}>
+        <option value="" selected={{not @entry.draft}}>Choose an option</option>
+        {{#each @entry.options as |name|}}<option value={{name}} selected={{eq name @entry.draft}}>{{name}}</option>{{/each}}
+      </select>
+      <button type="button" class="btn btn-secondary" disabled={{or @tab.busy (not @entry.draft)}} {{on "click" (fn @tab.pick @entry @entry.draft)}}>Select</button>
+    </div>
+  {{/if}}
+{{else if (eq @entry.kind "familiar")}}
+  <div><AnsiFormat @text={{@entry.line}} /></div>
+{{else}}
+  {{#if @entry.made}}
+    <p>{{@entry.made}}</p>
+    <Pf2ChargenCards @items={{@entry.picks}} @place={{@entry.key}} @tab={{@tab}} />
+  {{/if}}
+  {{#if (eq @entry.kind "feat_choice")}}<p>{{@entry.hint}}</p>{{/if}}
+  {{#if @entry.left_line}}<p class="pf2-hint">{{@entry.left_line}}</p>{{/if}}
+
+  {{#if @entry.rows}}
+    <ul class="pf2-chargen-list" aria-label={{@entry.heading}}>
+      {{#each @entry.rows key="name" as |row|}}
+        <li>
+          <div class="pf2-chargen-list-name">
+            <span>{{row.name}}</span>
+            {{#if row.reason}}<p class="pf2-hint">{{row.reason}}</p>{{/if}}
+          </div>
+          {{#if row.available}}
+            <button type="button" class="btn btn-secondary" aria-label="Select {{row.name}}" disabled={{@tab.busy}} {{on "click" (fn @tab.pick @entry row.name)}}>Select</button>
+          {{/if}}
+        </li>
+      {{/each}}
+    </ul>
+  {{else if @entry.element}}
+    {{#if (eq @tab.picker.element @entry.element)}}
+      <Pf2ChargenPicker @picker={{@tab.picker}} @hint={{if (eq @entry.kind "feat") @entry.hint}} @line={{if (eq @entry.kind "retrain") @entry.line}} @words={{@words}} @tab={{@tab}} />
+    {{else}}
+      <button type="button" class="pf2-chargen-slot-open" disabled={{@tab.busy}} {{on "click" (fn @tab.openRow @entry)}}>
+        <span>{{@entry.line}}</span><span aria-hidden="true">›</span>
+      </button>
+    {{/if}}
+  {{else}}
+    <p>{{@entry.line}}</p>
+    {{#if @entry.blocked}}<p class="pf2-hint">{{@entry.blocked}}</p>{{/if}}
+  {{/if}}
+{{/if}}

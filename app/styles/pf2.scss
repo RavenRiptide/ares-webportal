@@ -677,9 +677,10 @@ div.pf2-card-row {
   padding: 0.75rem 1rem;
 }
 
-.pf2-chargen-confirm h4 {
-  margin-top: 0;
-  font-size: 1.1rem;
+// Two classes, so .pf2-chargen-box h4 can't shrink the question.
+.pf2-chargen .pf2-chargen-confirm > h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
 }
 
 
@@ -817,6 +818,23 @@ div.pf2-card-row {
 
 .pf2-chargen-picker-head > h4 {
   font-size: 1.2rem;
+}
+
+// The page numbers under a long list.
+.pf2-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pf2-pages .btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+// A class feat's groups, over the list they change.
+.pf2-chargen-groups {
+  margin: 0.5rem 0 0.9rem;
 }
 
 .pf2-chip-button {
@@ -958,4 +976,49 @@ button.pf2-chargen-type {
 
 .pf2-chargen-source > .form-select {
   min-height: 44px;
+}
+
+// The profile's Level Advancement tab: one column of boxes, each group in a table as chargen's tab draws the same
+// picks, and a spell list or a companion's row one part to a line.
+.pf2-chargen.pf2-advance {
+  margin-top: 0;
+}
+
+.pf2-advance-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.pf2-advance-table {
+  margin-bottom: 0.5rem;
+}
+
+.pf2-advance-check {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.pf2-advance-rank {
+  text-transform: capitalize;
+}
+
+// The picks made in the game, then Reset and Finish, which close What's Left.
+.pf2-advance-ingame {
+  margin-top: 1.25rem;
+}
+
+.pf2-advance-ingame ul {
+  margin: 0.4rem 0 0;
+}
+
+.pf2-advance-end {
+  margin-top: 1.5rem;
+}
+
+.pf2-advance-part + .pf2-advance-part {
+  margin-top: 0.3rem;
+}
+
+.pf2-advance-help,
+.pf2-chargen-box .pf2-advance-help:last-child {
+  margin: 1rem 0 0;
 }

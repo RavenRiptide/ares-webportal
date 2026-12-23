@@ -1,0 +1,10 @@
+{{!-- Emblem of Ea: the Level Advancement tab's confirmation, for finishing or resetting the level. The game sends its
+question, warning, and button labels. Escape cancels it. --}}
+<div class="pf2-chargen-confirm" role="alertdialog" aria-labelledby="pf2-adv-question" aria-describedby="pf2-adv-warning">
+  <h4 id="pf2-adv-question">{{@words.question}}</h4>
+  <p id="pf2-adv-warning">{{@words.warning}}</p>
+  <div class="pf2-chargen-actions">
+    <button id="pf2-adv-cancel" type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" @tab.cancel}} {{on "keydown" @tab.cancelOnEscape}}>{{@words.cancel}}</button>
+    <button type="button" class="btn btn-primary" disabled={{@tab.busy}} {{on "click" @tab.confirm}} {{on "keydown" @tab.cancelOnEscape}}>{{@words.confirm}}</button>
+  </div>
+</div>

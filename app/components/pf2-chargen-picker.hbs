@@ -1,8 +1,9 @@
 {{!-- Emblem of Ea: the chargen tab's picker for one list (a feat slot's, a long choice's, or a spell pick's), opened
 under the slot, choice, or spell list it fills, with the selected option's card beside the list. @line is the slot's own line, which the picker stands in for. Every word comes from the game in @words, which
 also filters the list, pages it, and says why an option can't be selected yet. Only feats offer the ones that can't be
-selected yet. A spell picker replacing a chosen spell says so and can be cancelled. --}}
-<div class="pf2-chargen-picker-panel" role="group" aria-labelledby="pf2-cg-picker">
+selected yet. A spell picker replacing a chosen spell says so and can be cancelled. A list that comes in groups (a class
+feat's, while advancing) has a button for each, and @hint and the list's own note say what it holds. --}}
+<div id="pf2-cg-picker-panel" class="pf2-chargen-picker-panel" role="group" aria-labelledby="pf2-cg-picker" tabindex="-1">
   <div class="pf2-chargen-picker-head">
     <h4 id="pf2-cg-picker">{{@picker.heading}}</h4>
     {{#if @picker.replace}}
@@ -11,7 +12,16 @@ selected yet. A spell picker replacing a chosen spell says so and can be cancell
       <p class="pf2-hint">{{@line}}</p>
     {{/if}}
   </div>
-  {{#if @picker.replace}}<p class="pf2-hint">{{@picker.replaceLine}}</p>{{/if}}
+  {{#if @picker.replaceLine}}<p class="pf2-hint">{{@picker.replaceLine}}</p>{{/if}}
+  {{#if @hint}}<p class="pf2-hint">{{@hint}}</p>{{/if}}
+  {{#if @picker.groups}}
+    <div class="pf2-chargen-parts pf2-chargen-groups" role="group" aria-label="Which feats to show">
+      {{#each @picker.groups key="key" as |group|}}
+        <button type="button" class="pf2-chargen-part {{if (eq @picker.group group.key) 'pf2-chargen-part-now'}}" aria-pressed={{if (eq @picker.group group.key) "true" "false"}} {{on "click" (fn @tab.showGroup group.key)}}>{{group.label}}</button>
+      {{/each}}
+    </div>
+  {{/if}}
+  {{#if @picker.note}}<div class="alert alert-info" role="note">{{@picker.note}}</div>{{/if}}
   <div class="pf2-chargen-picker">
     <div>
       <label class="pf2-label" for="pf2-cg-picker-search">{{if @picker.choice @words.choice_search @words.search}}</label>
@@ -37,14 +47,12 @@ selected yet. A spell picker replacing a chosen spell says so and can be cancell
             </li>
           {{/each}}
         </ul>
-        {{#if @picker.more}}
-          <button type="button" class="btn btn-secondary" {{on "click" @tab.moreOptions}}>{{if @picker.feats "Show More Feats" "Show More"}}</button>
-        {{/if}}
+        <Pf2Pages @pages={{@picker.pages}} @page={{@picker.page}} @show={{@tab.showPage}} />
       {{else if (and @picker.loaded (not @picker.choice))}}
-        <p class="pf2-hint">{{@words.none_match}}</p>
+        <p class="pf2-hint">{{if (and @picker.empty (not @picker.filter)) @picker.empty @words.none_match}}</p>
       {{/if}}
 
-      {{#if @picker.feats}}
+      {{#if (and @picker.feats (not-eq @picker.group "dedication"))}}
         <div class="pf2-chargen-radio">
           <input type="checkbox" id="pf2-cg-picker-all" checked={{@picker.all}} {{on "change" @tab.toggleAll}}>
           <label for="pf2-cg-picker-all">{{@words.show_all}}</label>
@@ -55,7 +63,7 @@ selected yet. A spell picker replacing a chosen spell says so and can be cancell
     <div>
       {{#if @tab.selected.key}}
         <Pf2Card @cardKey={{@tab.selected.key}} />
-      {{else unless @picker.choice}}
+      {{else if (not @picker.choice)}}
         <p class="pf2-hint">{{@words.card_hint}}</p>
       {{/if}}
     </div>

@@ -14,6 +14,7 @@ const TABS = [
   { key: 'formulas', label: 'Formulas' },
   { key: 'familiar', label: 'Familiar' },
   { key: 'companion', label: 'Animal Companion' },
+  { key: 'advance', label: 'Level Advancement' },
 ];
 
 export default class Pf2Profile extends Component {
@@ -31,6 +32,10 @@ export default class Pf2Profile extends Component {
       active: tab.key === this.active,
       opened: this.opened.includes(tab.key),
     }));
+  }
+
+  get advance() {
+    return this.tabs.find((tab) => tab.key === 'advance');
   }
 
   @action

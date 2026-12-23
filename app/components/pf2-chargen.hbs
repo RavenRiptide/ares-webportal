@@ -128,7 +128,7 @@ every choice made here. --}}
         {{#if (eq this.shownPart "spells")}}
           <Pf2ChargenSpells @spells={{this.controls.spells}} @tab={{this}} />
         {{else if (eq this.shownPart "familiar")}}
-          <Pf2ChargenFamiliar @familiar={{this.controls.familiar}} @notChosen={{s.notes.not_chosen}} @tab={{this}} />
+          <Pf2ChargenFamiliar @familiar={{this.controls.familiar}} @heading="Familiar or Pet" @notChosen={{s.notes.not_chosen}} @tab={{this}} />
         {{else if (eq this.shownPart "companion")}}
           <Pf2ChargenCompanion @companion={{this.controls.companion}} @tab={{this}} />
         {{else}}

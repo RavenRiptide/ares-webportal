@@ -1,0 +1,21 @@
+{{!-- Emblem of Ea: a level's attribute boosts, chosen together in one table and sent at once. The game says what each
+attribute is now and after a boost. --}}
+<p>{{@entry.hint}}</p>
+<table class="pf2-table pf2-advance-table" aria-label="Attribute Boosts">
+  <thead><tr><th scope="col">Boost</th><th scope="col">Attribute</th><th scope="col">Now</th><th scope="col">After the Boost</th></tr></thead>
+  <tbody>
+    {{#each @tab.attributes key="name" as |attribute|}}
+      <tr>
+        <td><input type="checkbox" class="pf2-advance-check" aria-label="Boost {{attribute.name}}" checked={{attribute.chosen}} disabled={{or @tab.busy attribute.closed}} {{on "change" (fn @tab.toggleBoost attribute.name)}}></td>
+        <td>{{attribute.name}}</td>
+        <td>{{attribute.now}}</td>
+        <td>{{attribute.after}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+<p class="pf2-hint">{{@entry.partial_hint}}</p>
+<div class="pf2-chargen-chosen">
+  <button type="button" class="btn btn-primary" disabled={{or @tab.busy (not @tab.boostsReady)}} {{on "click" @tab.boostThese}}>Boost These Attributes</button>
+  <span class="pf2-hint" role="status">{{@tab.boosts.length}} of {{@entry.count}} chosen</span>
+</div>

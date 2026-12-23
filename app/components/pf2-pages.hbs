@@ -1,0 +1,9 @@
+{{!-- Emblem of Ea: the page numbers under a long list, as the portal's scene and job lists have them. @show is told the page
+chosen. A list that fits on one page has none. --}}
+{{#if (gt @pages.length 1)}}
+  <nav class="pf2-pages" aria-label="Pages">
+    {{#each @pages as |page|}}
+      <button type="button" class="btn {{if (eq page @page) 'btn-primary' 'btn-secondary'}}" aria-label="Page {{page}}" aria-current={{if (eq page @page) "page"}} {{on "click" (fn @show page)}}>{{page}}</button>
+    {{/each}}
+  </nav>
+{{/if}}

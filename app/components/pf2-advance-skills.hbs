@@ -1,0 +1,31 @@
+{{!-- Emblem of Ea: the skills and lores a level's skill increase can go to, or that it can train the character in, each
+with its rank now and after. There are hundreds of lores, so only the ones the character is trained in are listed until the player searches
+for another. --}}
+<div id="pf2-cg-picker-panel" class="pf2-chargen-picker-panel" role="group" aria-labelledby="pf2-adv-skills" tabindex="-1">
+  <div class="pf2-chargen-picker-head">
+    <h4 id="pf2-adv-skills">{{if @entry.training "Choose a Skill to Become Trained In" "Choose a Skill to Increase"}}</h4>
+    <p class="pf2-hint">{{@entry.line}}</p>
+  </div>
+  <p class="pf2-hint">{{@entry.hint}}</p>
+  {{#if @entry.lore_hint}}
+    <label class="pf2-label" for="pf2-adv-skill-search">{{@words.skill_search}}</label>
+    <input id="pf2-adv-skill-search" type="search" class="form-control" value={{@tab.search}} aria-describedby="pf2-adv-lore-hint" {{on "input" @tab.setSearch}}>
+    <p id="pf2-adv-lore-hint" class="pf2-hint">{{@entry.lore_hint}}</p>
+  {{/if}}
+  {{#if @tab.skills.length}}
+    <table class="pf2-table pf2-advance-table" aria-labelledby="pf2-adv-skills">
+      <thead><tr><th scope="col">Skill</th><th scope="col">Now</th><th scope="col">{{if @entry.training "After Training" "After the Increase"}}</th><th scope="col"><span class="visually-hidden">Select</span></th></tr></thead>
+      <tbody>
+        {{#each @tab.skills key="name" as |skill|}}
+          <tr>
+            <td>{{skill.name}}</td>
+            <td class="pf2-advance-rank">{{skill.from}}</td>
+            <td class="pf2-advance-rank">{{skill.to}}</td>
+            <td class="pf2-table-end"><button type="button" class="btn btn-secondary" aria-label="Select {{skill.name}}" disabled={{@tab.busy}} {{on "click" (fn @tab.pick @entry skill.name)}}>Select</button></td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  {{/if}}
+  <Pf2Pages @pages={{@tab.skillsPages}} @page={{@tab.skillsPage}} @show={{@tab.showSkillsPage}} />
+</div>

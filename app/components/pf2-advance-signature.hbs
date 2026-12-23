@@ -1,0 +1,15 @@
+{{!-- Emblem of Ea: the signature spells a level gives on the Level Advancement tab, a dropdown for each rank, each
+listing the spells the repertoire holds at that rank. --}}
+<p>{{@entry.hint}}</p>
+{{#each @entry.open key="element" as |slot index|}}
+  <div class="pf2-chargen-source">
+    <label class="pf2-label" for="pf2-adv-signature-{{index}}">{{slot.label}}</label>
+    <div class="pf2-chargen-chosen">
+      <select id="pf2-adv-signature-{{index}}" class="form-select" disabled={{@tab.busy}} {{on "change" (fn @tab.draft (concat @entry.key "/" slot.rank))}}>
+        <option value="" selected={{not slot.draft}}>Choose a spell</option>
+        {{#each slot.options as |name|}}<option value={{name}} selected={{eq name slot.draft}}>{{name}}</option>{{/each}}
+      </select>
+      <button type="button" class="btn btn-secondary" disabled={{or @tab.busy (not slot.draft)}} {{on "click" (fn @tab.pickSignature @entry slot)}}>Select</button>
+    </div>
+  </div>
+{{/each}}

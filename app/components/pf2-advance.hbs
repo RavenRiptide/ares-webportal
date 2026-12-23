@@ -1,0 +1,106 @@
+{{!-- Emblem of Ea: the Level Advancement tab. Everything shown comes from the game: whether the character can start
+their next level and, once they have, what they've chosen and what's left, each pick with its control. What's chosen is
+laid out as chargen's tab lays out the same picks: a group for each kind, each a table of names that open their cards.
+The level's repertoires and spellbooks are chargen's spell lists, each spell with Replace.
+The optional spell swap follows the picks in What's Left. Below What's Left, the animal companion (what the level does to
+it, and its name while staff haven't approved it) and the familiar (one the level gives, or an approved one it raises) each
+have a box of their own. The game's message about a change goes above the box it was made in.
+--}}
+{{#if this.error}}
+  <div class="alert alert-danger" role="alert">{{this.error}}</div>
+{{/if}}
+{{#if this.data}}
+  {{#let this.data as |s|}}
+    <div class="pf2-chargen pf2-advance">
+      {{#if this.advancing}}
+        <div class="pf2-advance-intro">
+          <div id="pf2-adv-opening" tabindex="-1">{{#each s.intro as |line|}}<p>{{line}}</p>{{/each}}</div>
+          <div class="pf2-chargen-undo">
+            <div class="pf2-chargen-actions">
+              <button id="pf2-adv-undo" type="button" class="btn btn-secondary" disabled={{or this.busy (not s.undo.can_undo)}} {{on "click" (fn this.move "undo")}}>Undo</button>
+              <button id="pf2-adv-redo" type="button" class="btn btn-secondary" disabled={{or this.busy (not s.undo.can_redo)}} {{on "click" (fn this.move "redo")}}>Redo</button>
+            </div>
+            <p class="pf2-hint">{{s.undo.note}}</p>
+          </div>
+        </div>
+
+        <section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-adv-chosen">
+          <h2 id="pf2-adv-chosen">Your Choices So Far</h2>
+          {{#if s.chosen_line}}<p>{{s.chosen_line}}</p>{{/if}}
+          {{#each this.chosen as |group|}}
+            <h3>{{group.heading}}</h3>
+            {{#if group.tables}}
+              {{#each group.tables as |found|}}
+                {{#if found.caption}}<h4>{{found.caption}}</h4>{{/if}}
+                <Pf2AdvanceTable @rows={{found.rows}} />
+              {{/each}}
+            {{else}}
+              {{#each group.lists as |list|}}
+                <Pf2ChargenSpellList @group={{list}} @key={{list.list}} @words={{s.spell_words}} @tab={{this}} />
+              {{/each}}
+              {{#if group.rows.length}}<Pf2AdvanceTable @rows={{group.rows}} />{{/if}}
+            {{/if}}
+          {{/each}}
+        </section>
+
+        {{#if (eq this.messageAt "left")}}<Pf2AdvanceMessage @tab={{this}} />{{/if}}
+
+        <section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-adv-left">
+          <h2 id="pf2-adv-left">What's Left</h2>
+          {{#each this.open key="key" as |entry|}}
+            <Pf2AdvanceOpen @entry={{entry}} @words={{s.words}} @spellWords={{s.spell_words}} @tab={{this}} />
+          {{/each}}
+          {{#if s.swap}}<Pf2AdvanceSwap @swap={{s.swap}} @words={{s.spell_words}} @tab={{this}} />{{/if}}
+          {{#if s.in_game}}
+            <div class="pf2-open pf2-advance-ingame">
+              <p>{{s.in_game}}</p>
+              <ul>{{#each this.inGame as |entry|}}<li>{{entry.line}}</li>{{/each}}</ul>
+            </div>
+          {{/if}}
+
+          <div class="pf2-advance-end">
+            <p>{{s.finish.line}}</p>
+            {{#if this.confirmation}}
+              <Pf2AdvanceConfirm @words={{this.confirmation}} @tab={{this}} />
+            {{else}}
+              <div class="pf2-chargen-actions">
+                <button id="pf2-adv-reset" type="button" class="btn btn-secondary" disabled={{this.busy}} {{on "click" (fn this.ask "reset")}}>{{s.reset.confirm}}</button>
+                <button id="pf2-adv-finish" type="button" class="btn btn-primary" disabled={{or this.busy (not s.finish.ready)}} {{on "click" (fn this.ask "finish")}}>{{s.finish.confirm}}</button>
+              </div>
+            {{/if}}
+          </div>
+          <Pf2AdvanceHelp />
+        </section>
+
+        {{#if (or s.companion s.companion_name)}}
+          {{#if (eq this.messageAt "companion")}}<Pf2AdvanceMessage @tab={{this}} />{{/if}}
+          <section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-adv-companion">
+            <h2 id="pf2-adv-companion">{{if s.companion s.companion.heading "Animal Companion"}}</h2>
+            {{#if s.companion.rows.length}}<Pf2AdvanceTable @rows={{s.companion.rows}} />{{/if}}
+            {{#each s.companion.notes as |note|}}<p class="pf2-hint">{{note}}</p>{{/each}}
+            {{#if s.companion_name}}<Pf2ChargenCompanionName @name={{s.companion_name}} @tab={{this}} />{{/if}}
+          </section>
+        {{/if}}
+
+        {{#if this.familiarControls}}
+          {{#if (eq this.messageAt "familiar")}}<Pf2AdvanceMessage @tab={{this}} />{{/if}}
+          <Pf2ChargenFamiliar @familiar={{this.familiarControls}} @heading={{this.familiarHeading}} @notChosen={{s.words.not_chosen}} @tab={{this}} />
+        {{/if}}
+      {{else}}
+        <Pf2AdvanceMessage @tab={{this}} />
+        <section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-adv-level">
+          <h2 id="pf2-adv-level">Level {{s.level}}</h2>
+          {{#each s.intro as |line|}}<p>{{line}}</p>{{/each}}
+          {{#if s.reason}}
+            <div class="alert alert-warning" role="status">{{s.reason}}</div>
+          {{/if}}
+          {{#if s.start}}
+            <p>{{s.start.line}}</p>
+            <button type="button" class="btn btn-primary" disabled={{this.busy}} {{on "click" this.start}}>Start Level {{s.level}}</button>
+          {{/if}}
+          <Pf2AdvanceHelp />
+        </section>
+      {{/if}}
+    </div>
+  {{/let}}
+{{/if}}

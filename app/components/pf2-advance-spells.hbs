@@ -1,0 +1,9 @@
+{{!-- Emblem of Ea: a spell list a level adds to on the Level Advancement tab (a repertoire, a spellbook, or innate
+spells), laid out as chargen's tab lays out its spell lists. What the level lets the character cast and what the list
+asks for open it. Only its open ranks are here: the spells already chosen, each with Replace, are in Your Choices So
+Far. --}}
+<p>
+  {{#if @entry.new_rank}}{{@entry.new_rank}}{{/if}}
+  {{or @entry.hint @entry.line}}
+</p>
+<Pf2ChargenSpellList @group={{hash open=@entry.open}} @words={{@words}} @tab={{@tab}} />

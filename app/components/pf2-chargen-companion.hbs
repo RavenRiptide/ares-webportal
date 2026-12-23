@@ -1,7 +1,7 @@
 {{!-- Emblem of Ea: step 4 of the chargen tab, its Animal Companion part, in one box the tab's width. Its type is a
 choice the companion feat gives: the game sends the types it offers, and an uncommon type the character can't choose
 yet with the reason. Once a type is chosen, the game sends the companion's stats at the character's level, and once
-the character has a companion, its name to set. --}}
+the character has a companion, its name to set (components/pf2-chargen-companion-name). --}}
 {{!-- template-lint-disable no-triple-curlies --}}
 <section class="pf2-chargen-box pf2-chargen-step" aria-labelledby="pf2-cg-companion">
   <h2 id="pf2-cg-companion">Animal Companion</h2>
@@ -45,16 +45,6 @@ the character has a companion, its name to set. --}}
   {{/if}}
 
   {{#if @companion.name}}
-    <h3>Name</h3>
-    <div class="pf2-chargen-halves">
-      <div>
-        <label class="pf2-label" for="pf2-cg-companion-name">{{@companion.name.label}}</label>
-        <div class="pf2-chargen-chosen">
-          <input id="pf2-cg-companion-name" type="text" class="form-control pf2-chargen-text" value={{@companion.name.value}} disabled={{@tab.busy}} {{on "input" (fn @tab.draft "companion-name")}}>
-          <button type="button" class="btn btn-secondary" disabled={{@tab.busy}} {{on "click" (fn @tab.nameCompanion @companion.name.value)}}>Set Name</button>
-        </div>
-        <p class="pf2-hint">{{@companion.name.hint}}</p>
-      </div>
-    </div>
+    <Pf2ChargenCompanionName @name={{@companion.name}} @tab={{@tab}} />
   {{/if}}
 </section>

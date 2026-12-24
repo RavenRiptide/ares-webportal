@@ -10,6 +10,7 @@ const GROUPS = [
   { kind: 'item', label: 'Items', noun: 'items' },
   { kind: 'action', label: 'Actions', noun: 'actions' },
   { kind: 'condition', label: 'Conditions', noun: 'conditions' },
+  { kind: 'minion', label: 'Minions', noun: 'minions' },
 ];
 
 const SHOWN = 5;

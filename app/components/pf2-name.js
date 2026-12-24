@@ -3,7 +3,7 @@ import { service } from '@ember/service';
 import { action } from '@ember/object';
 import { modifier } from 'ember-modifier';
 
-// Emblem of Ea: a named thing on a page ({ name, kind, label }). A spell, feat, item, action or condition the Pathfinder
+// Emblem of Ea: a named thing on a page ({ name, kind, label }). A spell, feat, item, action, condition or minion the Pathfinder
 // Compendium has is a button that opens its card under the row naming it; anything else is plain text.
 // @plain draws it as a name in running text instead of a chip.
 export default class Pf2Name extends Component {

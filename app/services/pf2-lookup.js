@@ -4,7 +4,7 @@ import { TrackedMap } from 'tracked-built-ins';
 
 // Emblem of Ea: the Pathfinder Compendium's rules cards.
 //
-// - The index: one compact row per spell, feat, item, action and condition,
+// - The index: one compact row per spell, feat, item, action, condition and minion,
 //   `[kind, name, level, action, rarity, traits, tags]`. Asked for once, the first time something needs it, and kept in localStorage under its version, so a later
 //   visit sends that version and usually hears that nothing changed.
 // - Cards: asked for by key ("spell:Fireball") when first opened and kept for the visit. Two openings of one name
@@ -13,7 +13,7 @@ import { TrackedMap } from 'tracked-built-ins';
 //   (`Pf2CardRows` draws them).
 const STORAGE_KEY = 'pf2-lookup-index';
 
-export const KINDS = ['spell', 'feat', 'item', 'action', 'condition'];
+export const KINDS = ['spell', 'feat', 'item', 'action', 'condition', 'minion'];
 
 // Scrolls and wands are named for the spell they contain, so no index row lists each one.
 const SPELL_ITEM = /^(scroll|wand) of .+ \(rank \d+\)$/i;

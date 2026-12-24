@@ -11,6 +11,7 @@ const KINDS = [
   { value: 'item', label: 'Items', noun: 'items' },
   { value: 'action', label: 'Actions', noun: 'actions' },
   { value: 'condition', label: 'Conditions', noun: 'conditions' },
+  { value: 'minion', label: 'Minions', noun: 'minions' },
 ];
 
 const ACTIONS = [
@@ -30,6 +31,7 @@ const TAG_LABELS = {
   feat: 'Feat type',
   item: 'Category',
   action: 'Category',
+  minion: 'Category',
 };
 
 const PAGE = 100;
@@ -76,12 +78,13 @@ export default class Pf2CompendiumController extends Controller {
   }
 
   get hasLevels() {
-    return this.kind !== 'action' && this.kind !== 'condition';
+    return !['action', 'condition', 'minion'].includes(this.kind);
   }
 
-  // A condition has no action cost, traits, or rarity, so its list shows none of those filters or columns.
+  // A condition has no action cost, traits, or rarity, so its list shows none of those filters or columns. A
+  // minion has traits and rarity but no action cost.
   get hasActions() {
-    return this.kind !== 'condition';
+    return !['condition', 'minion'].includes(this.kind);
   }
 
   get hasTraits() {

@@ -181,9 +181,9 @@ export default class Pf2CompendiumController extends Controller {
     return `${row[0]}:${row[1]}`;
   }
 
-  // Cantrips are listed at 0, before rank 1, and show as "Cantrip".
+  // Cantrips are listed at 0, before rank 1, and show as "Cantrip 3", from the rank a cantrip's row ends with.
   levelText(row) {
-    return row[0] === 'spell' && row[2] === 0 ? 'Cantrip' : row[2];
+    return row[0] === 'spell' && row[2] === 0 ? `Cantrip ${row[7] ?? 1}` : row[2];
   }
 
   @action

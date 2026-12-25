@@ -489,9 +489,12 @@ div.pf2-card-row {
   align-items: start;
 }
 
+// A card taller than the window scrolls inside its panel, or its end would stay out of reach below the fold.
 .pf2-compendium-card {
   position: sticky;
   top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
 }
 
 @media (max-width: 768px) {
@@ -501,6 +504,8 @@ div.pf2-card-row {
 
   .pf2-compendium-card {
     position: static;
+    max-height: none;
+    overflow-y: visible;
   }
 }
 
